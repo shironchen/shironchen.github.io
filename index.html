@@ -1,1268 +1,393 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="zh-Hant-TW">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>陳祺昀 — AI 應用工程師</title>
-<meta name="description" content="陳祺昀（bz）— AI 應用工程師。把 LLM 和 Agent 接上真實資料，做成每天在用的系統。TVBS／星展銀行 5 年資料工程，2 年 iOS 開發，喵盒子創辦人。">
+<title>陳祺昀｜AI 應用工程師</title>
+<meta name="description" content="陳祺昀，台北的 AI 應用工程師。5 年資料工程（TVBS、星展銀行），自建 20 個角色的 Multi-Agent 平台，喵盒子創辦人。">
 <link rel="canonical" href="https://shironchen.github.io/">
-
-<!-- favicon：內嵌 SVG，維持零檔案依賴 -->
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050607'/%3E%3Ctext x='16' y='23' font-family='monospace' font-size='19' font-weight='700' fill='%2338ff6e' text-anchor='middle'%3EBZ%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%23c9b8a6' d='M2 1h3v2h6V1h3v11H2z'/%3E%3Cpath fill='%232b1f14' d='M4 6h2v3H4zM10 6h2v3h-2z'/%3E%3Cpath fill='%23d97a8a' d='M7 9h2v1H7z'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="./og.png">
-
-<!-- 社群預覽卡（LinkedIn／LINE／Slack／FB） -->
 <meta property="og:type" content="profile">
-<meta property="og:site_name" content="陳祺昀 · 個人終端機">
-<meta property="og:title" content="陳祺昀 — AI 應用工程師">
-<meta property="og:description" content="資料管線 · LLM 應用 · 全端 · 喵盒子創辦人。TVBS／星展銀行 5 年資料工程，2 年 iOS 開發。">
+<meta property="og:title" content="陳祺昀｜AI 應用工程師">
+<meta property="og:description" content="我養了 20 隻會上班的貓。Multi-Agent、RAG 評測、資料工程。">
 <meta property="og:url" content="https://shironchen.github.io/">
 <meta property="og:image" content="https://shironchen.github.io/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="zh_TW">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="陳祺昀 — AI 應用工程師">
-<meta name="twitter:description" content="資料管線 · LLM 應用 · 全端 · 喵盒子創辦人。">
-<meta name="twitter:image" content="https://shironchen.github.io/og.png">
-
-<!-- 讓搜尋引擎知道「陳祺昀」是誰（頁面內容由 JS 生成，這段是純文字保底） -->
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"陳祺昀","alternateName":"Chen Chi Yun",
-"jobTitle":"AI 應用工程師","url":"https://shironchen.github.io/","image":"https://shironchen.github.io/og.png",
-"email":"mailto:shironchen@gmail.com",
-"address":{"@type":"PostalAddress","addressLocality":"台北","addressCountry":"TW"},
-"alumniOf":{"@type":"CollegeOrUniversity","name":"University of Manchester, Alliance Manchester Business School"},
-"worksFor":{"@type":"Organization","name":"聯利媒體 TVBS"},
-"knowsAbout":["資料工程","BigQuery","dbt","Airflow","Terraform","LLM 應用","AI Agent","RAG","MCP","Swift／iOS","電商營運"],
-"sameAs":["https://github.com/shironchen","https://www.linkedin.com/in/chenchiyun","https://www.meowbox.tw/"]}
+{"@context":"https://schema.org","@type":"Person","name":"陳祺昀","alternateName":"Chen Chi Yun","jobTitle":"AI 應用工程師","url":"https://shironchen.github.io/","image":"https://shironchen.github.io/og.png","email":"mailto:shironchen@gmail.com","address":{"@type":"PostalAddress","addressLocality":"台北","addressCountry":"TW"},"alumniOf":{"@type":"CollegeOrUniversity","name":"University of Manchester, Alliance Manchester Business School"},"worksFor":{"@type":"Organization","name":"聯利媒體 TVBS"},"knowsAbout":["AI Agent","Multi-Agent","RAG","MCP","LLM 應用","資料工程","BigQuery","dbt","Airflow","Terraform"],"sameAs":["https://github.com/shironchen","https://www.linkedin.com/in/chenchiyun","https://www.meowbox.tw/"]}
 </script>
-
+<link rel="preload" href="./fonts/cubic11-subset.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* ============ TOKENS ============ */
+/* 標題字：俐方體 11 號（Cubic 11，ACh-K），只留本頁用到的字。改標題文字要重跑子集，做法見 README。 */
+@font-face{font-family:"Cubic 11";src:url(./fonts/cubic11-subset.woff2) format("woff2");font-display:swap}
+/* 顏色取自村莊地圖 */
 :root{
-  --bg:#050607;
-  --panel:#090c0a;
-  --panel2:#060807;
-  --ink:#d2e9d8;
-  --dim:#8ba895;
-  --dimmer:#61806f;
-  --line:#1b2620;
-  --grn:#38ff6e;
-  --grn2:#a4ffbe;
-  --grndk:#0e3a1f;
-  --red:#ff4040;
-  --amb:#ffb648;
-  --blu:#4a58ff;
-  --font:'IBM Plex Mono','Cascadia Mono',ui-monospace,Consolas,monospace;
+  --grass:#d5e6c1;--grass2:#bdd6a4;--path:#ebd3a9;--path2:#d9bb87;
+  --ink:#2c2118;--soft:#66574a;--line:#dfd8ce;--page:#fff;
+  --roof:#a8392f;--wood:#7e6148;--teal:#356a63;
+  --pix:"Cubic 11","Noto Sans TC","PingFang TC",sans-serif;
+  --txt:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
 }
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:var(--font);
-  overflow-x:hidden;-webkit-font-smoothing:antialiased}
-a{color:var(--grn);text-decoration:none}
-::selection{background:var(--grn);color:#04120a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:400 17px/1.8 var(--txt)}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+a{color:var(--roof);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:3px}
+:focus-visible{outline:3px solid var(--roof);outline-offset:3px}
+.in{width:min(1080px,100% - 40px);margin-inline:auto}
+h1,h2{font-family:var(--pix);font-weight:400;text-wrap:balance}
+h1{font-size:clamp(36px,6.6vw,72px);line-height:1.25}
+h2{font-size:clamp(26px,3.6vw,36px);line-height:1.4}
+h3{font-size:18px;font-weight:700;line-height:1.5}
+canvas.cat{display:block;image-rendering:pixelated;width:64px;height:64px}
 
-/* ============ CRT LAYERS (scanlines / vignette / flicker) ============ */
-body::before{content:'';position:fixed;inset:0;z-index:300;pointer-events:none;
-  background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 3px)}
-#vig{position:fixed;inset:0;z-index:305;pointer-events:none;
-  background:radial-gradient(ellipse at center,transparent 60%,rgba(0,0,0,.42) 100%)}
-#grain{position:fixed;inset:0;width:100%;height:100%;z-index:310;pointer-events:none;
-  opacity:.03;image-rendering:pixelated}
-body::after{content:'';position:fixed;inset:0;z-index:315;pointer-events:none;
-  background:rgba(150,255,190,.015);opacity:0;animation:flick 5s steps(1) infinite}
-@keyframes flick{0%,92%,100%{opacity:0}93%{opacity:1}94%{opacity:0}96%{opacity:.6}97%{opacity:0}}
+/* 開頭 */
+.top{background:var(--grass)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;padding:18px 0}
+.bar b{font-family:var(--pix);font-weight:400;font-size:24px}
+.bar nav{display:flex;flex-wrap:wrap;gap:0 20px}
+.bar nav a{color:var(--ink);text-decoration:none;padding:8px 0}
+.bar nav a:hover{text-decoration:underline;text-decoration-thickness:3px}
+.hero{padding:clamp(36px,7vw,84px) 0 clamp(28px,4vw,48px)}
+.hero p{max-width:36em;margin-top:22px;font-size:19px}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-block;padding:11px 20px;background:var(--ink);color:#fff;text-decoration:none;font-weight:500}
+.btn:hover{background:var(--roof)}
+.btn.alt{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.alt:hover{background:var(--ink);color:#fff}
 
-/* ============ MATRIX RAIN ============ */
-#rainBg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
-#rainFg{position:fixed;inset:0;width:100%;height:100%;z-index:60;pointer-events:none;
-  mix-blend-mode:screen;opacity:.75}
+/* 貓的隊伍：踩在泥路上 */
+.road{background:var(--path);border-block:8px solid var(--path2)}
+.cats{display:grid;grid-template-columns:repeat(10,1fr);gap:10px 0;padding:20px 0 16px}
+.cats button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;justify-items:center;gap:2px;padding:6px 2px;font-size:14px;line-height:1.5;text-align:center}
+.cats button span{padding:1px 7px}
+.cats button:hover span{background:var(--path2)}
+.cats button[aria-pressed=true] span{background:var(--ink);color:#fff}
+.cats button:focus-visible{outline:3px solid var(--roof);outline-offset:-1px}
+.say{background:#fff;padding:14px 20px;margin-bottom:24px;min-height:58px;box-shadow:0 0 0 3px var(--ink)}
+.say b{margin-right:.8em}
 
-/* ============ HEADER ============ */
-header{position:sticky;top:0;z-index:400;display:flex;justify-content:space-between;
-  align-items:center;padding:14px 3vw;background:rgba(5,6,7,.88);
-  border-bottom:1px solid var(--line);backdrop-filter:blur(3px)}
-.brand{font-size:22px;font-weight:700;letter-spacing:.1em;color:var(--ink)}
-nav{display:flex;gap:12px;align-items:center;font-size:14px;letter-spacing:.14em}
-nav a{color:var(--dim)}
-nav a:hover{color:var(--grn)}
-.chipBtn{background:transparent;border:1px solid var(--dimmer);color:var(--dim);
-  font-family:var(--font);font-size:13px;letter-spacing:.14em;padding:7px 13px;cursor:pointer}
-.chipBtn.on{color:var(--grn);border-color:var(--grn);
-  box-shadow:0 0 14px rgba(56,255,110,.3);text-shadow:0 0 8px rgba(56,255,110,.6)}
-#clock{color:var(--dimmer);font-size:13px;letter-spacing:.14em}
+section{padding:clamp(56px,8vw,104px) 0}
+.lead{max-width:40em;margin-top:16px}
+.lead+.lead{margin-top:12px}
 
-/* ============ GLITCH ============ */
-.glitch{position:relative;display:inline-block}
-.glitch::before,.glitch::after{content:attr(data-t);position:absolute;left:0;top:0;
-  width:100%;overflow:hidden;pointer-events:none;opacity:0}
-.glitch::before{color:var(--blu);clip-path:inset(0 0 52% 0);animation:g1 3.1s steps(1) infinite}
-.glitch::after{color:var(--red);clip-path:inset(52% 0 0 0);animation:g2 2.7s steps(1) infinite}
-@keyframes g1{0%,91%{opacity:0;transform:none}92%,94%{opacity:.85;transform:translate(-3px,-1px)}95%{opacity:0}}
-@keyframes g2{0%,88%{opacity:0;transform:none}89%,91%{opacity:.85;transform:translate(3px,1px)}92%{opacity:0}}
+/* 出事處理線 */
+.line{display:grid;grid-template-columns:repeat(4,1fr);margin-top:40px}
+.line li{position:relative;padding-right:24px}
+.line li::before{content:"";position:absolute;top:60px;left:0;right:0;height:8px;background:var(--path2)}
+.line li:last-child::before{right:auto;width:64px}
+.line canvas,.line .box{position:relative;margin-bottom:18px}
+.line .box{width:64px;height:64px;display:grid;place-items:end center;padding-bottom:4px}
+.line p{color:var(--soft);font-size:16px;line-height:1.7;margin-top:4px}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 48px;margin-top:52px}
+.facts dt{font-weight:700}
+.facts dd{color:var(--soft);font-size:16px;line-height:1.7}
 
-/* ============ TICKER ============ */
-.ticker{overflow:hidden;border-bottom:1px solid var(--line);background:#040504;
-  padding:7px 0;white-space:nowrap}
-.tickIn{display:inline-block;font-size:13px;letter-spacing:.12em;color:var(--grn);
-  text-shadow:0 0 8px rgba(56,255,110,.45);animation:tick 60s linear infinite}
-@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* 村莊即時畫面 */
+.live{display:grid;grid-template-columns:minmax(0,1fr) 280px;margin-top:52px;box-shadow:0 0 0 3px var(--ink)}
+.frame{height:440px;overflow:hidden;background:var(--grass)}
+.frame iframe{display:block;border:0;width:100%;height:calc(100% + 120px)}
+.feed{padding:18px 20px;border-left:3px solid var(--ink)}
+.feed ul{margin-top:8px;font-size:15px;line-height:1.5}
+.feed li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.feed li:first-child{border:0}
+.feed time{color:var(--soft);white-space:nowrap}
+.feed .bad{color:var(--roof)}
+.more{margin-top:16px}
 
-/* ============ HERO ============ */
-.hero{padding:12vh 6vw 9vh;position:relative}
-.over{font-size:16px;letter-spacing:.1em;color:var(--grn2);margin-bottom:20px}
-/* 視覺標題與 SEO 標題分離：大字保留設計感，h1 給搜尋引擎讀真名 */
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;
-  overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.hero .h1{font-size:clamp(38px,5.6vw,80px);line-height:1.02;font-weight:700;
-  color:var(--ink);text-shadow:0 0 30px rgba(56,255,110,.12)}
-.hero .sub{margin:26px 0 32px;max-width:640px;font-size:17px;color:var(--dim);
-  letter-spacing:.06em;line-height:1.9}
-.openTo{display:inline-block;margin:0 0 30px;border:1px solid var(--grn);
-  background:rgba(56,255,110,.06);color:var(--grn2);padding:11px 18px;
-  font-size:14px;letter-spacing:.06em;line-height:1.7}
-.openTo b{color:var(--grn);font-weight:700}
-.openTo .dotLive{display:inline-block;width:7px;height:7px;background:var(--grn);
-  border-radius:50%;margin-right:9px;vertical-align:middle;
-  box-shadow:0 0 8px rgba(56,255,110,.9);animation:beat 2s ease-in-out infinite}
-@keyframes beat{0%,100%{opacity:1}50%{opacity:.25}}
-.heroBtns{display:flex;gap:14px;flex-wrap:wrap}
-.btn{display:inline-block;border:1px solid var(--grn);color:var(--grn);
-  padding:15px 28px;font-size:14px;letter-spacing:.1em;transition:.15s;background:transparent}
-.btn:hover{box-shadow:0 0 22px rgba(56,255,110,.35),inset 0 0 12px rgba(56,255,110,.12);
-  transform:translateY(-1px)}
-.btn.solid{background:var(--grn);color:#04120a;font-weight:700}
-.btn.solid:hover{background:var(--grn2)}
+/* 檢索評測 */
+.tint{background:#f1f6eb}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 64px;align-items:center}
+.bars{display:grid;gap:16px}
+.bars div{display:grid;grid-template-columns:1fr auto;gap:2px 12px;font-size:16px}
+.bars b{font-variant-numeric:tabular-nums}
+.bars i{grid-column:1/-1;height:20px;background:#fff;box-shadow:inset 0 0 0 1px var(--grass2)}
+.bars i::before{content:"";display:block;height:100%;width:var(--v);background:#9db48a}
+.bars .hit i::before{background:var(--teal)}
+figcaption{color:var(--soft);font-size:15px;line-height:1.6;margin-top:16px}
 
-/* meowbox CTA — amber so it reads as a separate destination, not a jump link */
-.btn.meow{border-color:var(--amb);color:var(--amb)}
-.btn.meow:hover{box-shadow:0 0 22px rgba(255,182,72,.45),inset 0 0 12px rgba(255,182,72,.14);
-  background:rgba(255,182,72,.06)}
+/* 喵盒子營收 */
+.cols{display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(6px,1.4vw,16px);align-items:end;height:270px;border-bottom:3px solid var(--ink)}
+.cols div{display:grid;justify-items:center;align-content:end;height:100%;font-size:15px;font-variant-numeric:tabular-nums}
+.cols i{width:100%;height:calc(var(--v)*1px);background:#d99a4e}
+.mon{display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(6px,1.4vw,16px);text-align:center;font-size:15px;color:var(--soft);padding-top:6px}
 
-/* the founder card is the one piece of the supply that is actually mine */
-.card.feat{border-color:var(--amb);background:linear-gradient(180deg,rgba(255,182,72,.05),transparent 60%),var(--panel)}
-.card.feat:hover{border-color:var(--amb);box-shadow:0 0 30px rgba(255,182,72,.28)}
-.card.feat pre.art{color:var(--amb);text-shadow:0 0 8px rgba(255,182,72,.5)}
-.card.feat h3{color:var(--amb)}
-.card.feat .chips span{border-color:rgba(255,182,72,.35)}
-.card .ribbon{position:absolute;top:0;right:0;background:var(--amb);color:#1a1206;
-  font-size:12px;font-weight:700;letter-spacing:.06em;padding:5px 12px}
+/* 其他作品、經歷 */
+.works{display:grid;grid-template-columns:repeat(2,1fr);gap:32px 56px;margin-top:36px}
+.works p{color:var(--soft);font-size:16px;line-height:1.75;margin-top:4px}
+.job{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 40px;padding:30px 0;border-top:1px solid var(--line)}
+.jobs{margin-top:32px}
+.job>span{color:var(--soft);font-variant-numeric:tabular-nums}
+.job ul{margin-top:8px}
+.job li{padding-left:1.1em;position:relative;margin-top:6px;line-height:1.75}
+.job li::before{content:"";position:absolute;left:0;top:.72em;width:6px;height:6px;background:var(--grass2)}
+.skills{display:grid;grid-template-columns:200px minmax(0,1fr);gap:10px 40px;margin-top:28px}
+.skills dt{font-weight:700}
 
-/* ============ STATS ============ */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);
-  border-bottom:1px solid var(--line)}
-.stat{padding:26px 3vw;border-right:1px solid var(--line);text-align:center}
-.stat:last-child{border-right:none}
-.stat b{display:block;font-size:clamp(26px,3.4vw,40px);color:var(--grn);
-  text-shadow:0 0 14px rgba(56,255,110,.4)}
-.stat span{font-size:13px;letter-spacing:.1em;color:var(--dim)}
+.end{background:var(--grass);padding-bottom:0}
+.end ul{display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:20px;font-size:18px}
+.end a{color:var(--ink)}
+.end .road{margin-top:clamp(48px,7vw,84px);height:34px;border-bottom:0;position:relative}
+.end canvas{position:absolute;bottom:22px;right:max(20px,calc(50% - 520px))}
 
-/* ============ SUPPLY ============ */
-.supply{padding:70px 3vw}
-h2{font-size:17px;letter-spacing:.14em;color:var(--dim);margin-bottom:8px}
-.secSub{font-size:15px;color:var(--dimmer);letter-spacing:.08em;margin-bottom:34px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:1180px;margin:0 auto}
-.card{border:1px solid var(--line);background:var(--panel);padding:20px;
-  cursor:pointer;transition:.18s;position:relative;overflow:hidden}
-.card:hover{border-color:var(--grn);box-shadow:0 0 24px rgba(56,255,110,.14);
-  transform:translateY(-2px)}
-.card pre.art{font-size:9px;line-height:9px;color:var(--grn);opacity:.75;
-  margin-bottom:14px;text-shadow:0 0 6px rgba(56,255,110,.4);overflow:hidden}
-.cardHead{display:flex;justify-content:space-between;align-items:baseline;
-  gap:8px;flex-wrap:wrap;margin-bottom:6px}
-.card h3{font-size:20px;letter-spacing:.08em;color:var(--ink)}
-.tag{font-size:12px;letter-spacing:.08em;color:var(--amb);white-space:nowrap}
-.card p{font-size:15px;line-height:1.85;color:var(--dim);margin-bottom:14px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chips span{font-size:11px;letter-spacing:.12em;color:var(--grn);
-  border:1px solid var(--grndk);padding:3px 8px}
-
-/* ============ 工作經驗 ============ */
-.exp{padding:70px 3vw;border-top:1px solid var(--line)}
-.expWrap{max-width:920px;margin:0 auto}
-.tl{border-left:1px solid var(--line);margin-left:5px}
-.job{position:relative;padding:0 0 30px 26px}
-.job:last-child{padding-bottom:0}
-.job::before{content:'';position:absolute;left:-5px;top:7px;width:9px;height:9px;
-  background:var(--grn);box-shadow:0 0 10px rgba(56,255,110,.7)}
-.job.edu::before{background:var(--amb);box-shadow:0 0 10px rgba(255,182,72,.7)}
-.job .when{font-size:12px;letter-spacing:.16em;color:var(--dimmer)}
-.job h3{font-size:18px;letter-spacing:.05em;color:var(--ink);margin:3px 0 9px}
-.job.edu h3{color:var(--amb)}
-.job li{list-style:none;font-size:15px;line-height:1.95;color:var(--dim);
-  padding-left:15px;position:relative}
-.job li::before{content:'›';position:absolute;left:0;color:var(--grn)}
-.job.edu li::before{color:var(--amb)}
-
-/* ============ 個人作品 ============ */
-.works{padding:70px 3vw;border-top:1px solid var(--line)}
-.wGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:1180px;margin:0 auto}
-.work{display:block;border:1px solid var(--line);background:var(--panel);padding:20px;
-  transition:.16s}
-.work:hover{border-color:var(--grn);box-shadow:0 0 22px rgba(56,255,110,.14);
-  transform:translateY(-2px)}
-a.work:hover h3{text-shadow:0 0 12px rgba(56,255,110,.5)}
-.work h3{font-size:18px;letter-spacing:.05em;color:var(--ink)}
-.work .wt{display:block;font-size:12px;letter-spacing:.1em;color:var(--amb);margin:5px 0 11px}
-.work p{font-size:14px;line-height:1.9;color:var(--dim);margin-bottom:13px}
-
-/* ============ BIZ (shopee numbers) ============ */
-.biz{padding:70px 3vw;border-top:1px solid var(--line)}
-.bizWrap{max-width:1180px;margin:0 auto}
-.bizGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:26px}
-.bizStat{border:1px solid var(--line);background:var(--panel);padding:20px 22px;
-  width:100%;min-width:0;text-align:left;font-family:var(--font);cursor:pointer;position:relative;
-  transition:.16s}
-.bizStat:hover{border-color:var(--amb);box-shadow:0 0 22px rgba(255,182,72,.16);
-  transform:translateY(-2px)}
-.bizStat .go{position:absolute;right:16px;top:16px;font-size:12px;letter-spacing:.06em;
-  color:var(--dimmer);transition:.16s}
-.bizStat:hover .go{color:var(--amb)}
-.bizStat.on{border-color:var(--amb);background:linear-gradient(180deg,rgba(255,182,72,.07),transparent 70%),var(--panel);
-  box-shadow:0 0 26px rgba(255,182,72,.22)}
-.bizStat.on .go{color:var(--amb)}
-.bizStat b{display:block;font-size:clamp(22px,2.4vw,30px);color:var(--amb);
-  text-shadow:0 0 16px rgba(255,182,72,.35);line-height:1.2;padding-right:62px}
-.bizStat span{display:block;margin-top:7px;font-size:13px;letter-spacing:.06em;color:var(--dim)}
-.bizStat i{font-style:normal;color:var(--grn)}
-/* 可收合面板 */
-.panel{border:1px solid var(--line);background:var(--panel2)}
-.panelHead{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;
-  padding:12px 16px;background:transparent;border:0;border-bottom:1px solid var(--line);
-  color:var(--dim);font-family:var(--font);font-size:13px;letter-spacing:.08em;
-  cursor:pointer;text-align:left}
-.panelHead:hover{color:var(--amb)}
-.panelHead .caret{color:var(--amb);transition:transform .25s}
-.panel.closed .panelHead{border-bottom-color:transparent}
-.panel.closed .caret{transform:rotate(-90deg)}
-.panelBody{overflow:hidden;transition:max-height .35s ease}
-/* 折線圖 */
-.chartWrap{position:relative;padding:14px 16px 16px;touch-action:pan-y}
-.chartWrap svg{display:block;width:100%;height:auto;overflow:visible}
-.gridline{stroke:var(--line);stroke-width:1}
-.axtx{fill:var(--dim);font-family:var(--font);font-size:12px}
-.area{fill:url(#gAmb)}
-.pline{fill:none;stroke:var(--amb);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;
-  filter:drop-shadow(0 0 6px rgba(255,182,72,.55))}
-.pline.anim{transition:stroke-dashoffset 1.1s ease-out}
-.dot{fill:var(--panel2);stroke:var(--amb);stroke-width:2}
-.hair{stroke:var(--amb);stroke-width:1;stroke-dasharray:3 3;opacity:0}
-.hdot{fill:var(--amb);opacity:0;filter:drop-shadow(0 0 8px rgba(255,182,72,.9))}
-.chartWrap.live .hair,.chartWrap.live .hdot{opacity:1}
-.tip{position:absolute;pointer-events:none;opacity:0;transition:opacity .12s;
-  border:1px solid var(--amb);background:rgba(4,5,4,.96);padding:10px 14px;font-size:13px;
-  line-height:1.75;white-space:nowrap;z-index:4;box-shadow:0 0 20px rgba(255,182,72,.28)}
-.chartWrap.live .tip{opacity:1}
-.tip .tm{color:var(--dim);font-size:12px}
-.tip b{color:var(--amb);font-size:16px}
-.tip .sub{color:var(--dim)}
-.chartHint{padding:0 16px 15px;font-size:12px;color:var(--dimmer);letter-spacing:.06em}
-.bizNote{margin-top:16px;font-size:13px;line-height:1.9;color:var(--dimmer)}
-
-/* ============ CREW ============ */
-.crew{padding:70px 3vw;border-top:1px solid var(--line)}
-.crewGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:1180px;margin:0 auto 40px}
-.member{border:1px solid var(--line);background:var(--panel);padding:20px;
-  text-align:center;transition:.18s}
-.member:hover{border-color:var(--amb);box-shadow:0 0 24px rgba(255,182,72,.12)}
-.member pre{font-size:13px;line-height:15px;color:var(--amb);
-  text-shadow:0 0 6px rgba(255,182,72,.4);margin-bottom:12px}
-.member h3{font-size:18px;letter-spacing:.1em;color:var(--ink)}
-.member .code{font-size:12px;letter-spacing:.08em;color:var(--amb);margin:4px 0 10px}
-.member p{font-size:15px;line-height:1.85;color:var(--dim);text-align:left}
-.opsLog{max-width:760px;margin:0 auto;border:1px solid var(--line);background:var(--panel2)}
-.opsBar{padding:10px 16px;border-bottom:1px solid var(--line);font-size:12px;
-  letter-spacing:.14em;color:var(--dimmer)}
-.opsBody{padding:16px 18px;font-size:15px;line-height:2.2}
-.village,.hero{scroll-margin-top:76px}
-/* 村莊與導覽列保持在全頁掃描線上方，避免干擾像素字。 */
-.village{position:relative;z-index:320;width:94%;max-width:1180px;margin:18px auto;border:1px solid var(--line);background:var(--panel2)}
-.villageHead{display:flex;align-items:center;justify-content:space-between;
-  padding:12px 16px;border-bottom:1px solid var(--line);font-size:13px}
-.villageHead h2{margin:0;color:var(--grn2);font-size:15px;letter-spacing:.06em}
-.villageBody{display:grid;grid-template-columns:minmax(0,1fr) 280px}
-.villageFrame{position:relative;aspect-ratio:16/10;width:100%;background:#dbe6c8;overflow:hidden}
-.villageFeed{border-left:1px solid var(--line);padding:14px 16px;overflow:auto;
-  max-height:100%;font-size:13px}
-.villageFeed h3{font-size:11px;letter-spacing:.14em;color:var(--dimmer);
-  margin-bottom:10px;font-weight:400}
-.feedRow{padding:7px 0;border-bottom:1px solid var(--line);line-height:1.65}
-.feedRow:last-child{border-bottom:0}
-.feedRow .who{color:var(--amb);margin-right:6px}
-.feedRow .act{color:var(--dim)}
-.feedRow .at{display:block;font-size:11px;color:var(--dimmer);margin-top:2px}
-/* 動態筆數增加時，維持與左側村莊同高。 */
-@media(min-width:821px){.villageFeed{contain:size}}
-@media(max-width:820px){.villageBody{grid-template-columns:minmax(0,1fr)}
-  .villageFeed{border-left:0;border-top:1px solid var(--line);max-height:220px}}
-.villageFrame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
-.villageStats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
-.villageStats div{padding:14px 10px;text-align:center;border-right:1px solid var(--line)}
-.villageStats div:last-child{border-right:0}
-.villageStats b{display:block;font-size:22px;color:var(--amb);
-  text-shadow:0 0 8px rgba(255,182,72,.35)}
-.villageStats span{font-size:12px;letter-spacing:.08em;color:var(--dimmer)}
-@media(max-width:820px){.villageStats{grid-template-columns:repeat(2,1fr)}
-  .villageStats div:nth-child(2){border-right:0}
-  .villageStats div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
-.opsRow{display:flex;gap:14px;flex-wrap:wrap}
-.opsRow .t{color:var(--grn);min-width:78px}
-.opsRow .w{color:var(--amb);min-width:110px;letter-spacing:.06em}
-.opsRow .d{color:var(--dim);flex:1;min-width:200px}
-
-/* ============ MANIFESTO ============ */
-.manifesto{position:relative;padding:90px 6vw;border-top:1px solid var(--line);
-  text-align:center;overflow:hidden}
-#wings{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
-  font-size:9px;line-height:9px;color:var(--grndk);opacity:.5;pointer-events:none;
-  white-space:pre}
-.manifesto .in{position:relative;z-index:2;max-width:680px;margin:0 auto}
-.manifesto .big{font-size:clamp(26px,4vw,42px);font-weight:700;letter-spacing:.06em;
-  margin:18px 0 26px;text-shadow:0 0 24px rgba(56,255,110,.2)}
-.manifesto p{font-size:16px;line-height:2.1;color:var(--dim);letter-spacing:.05em}
-.manifesto .goal{display:inline-block;margin-top:14px;color:var(--amb);
-  text-shadow:0 0 12px rgba(255,182,72,.35)}
-
-/* ============ CONTACT ============ */
-.contact{padding:70px 3vw 90px;border-top:1px solid var(--line);text-align:center}
-.orderBox{display:inline-block;max-width:100%;box-sizing:border-box;
-  border:1px solid var(--line);background:var(--panel2);
-  padding:36px clamp(20px,6vw,70px);margin-top:22px;text-align:left}
-.orderRow{display:flex;gap:18px;align-items:baseline;padding:10px 0;
-  border-bottom:1px dashed var(--line);font-size:16px}
-.orderRow:last-child{border-bottom:none}
-.orderRow .k{color:var(--dim);font-size:13px;letter-spacing:.08em;min-width:100px}
-.orderRow a{overflow-wrap:anywhere}
-.orderRow a:hover{text-shadow:0 0 10px rgba(56,255,110,.7)}
-
-footer{padding:26px 3vw;border-top:1px solid var(--line);display:flex;
-  justify-content:space-between;flex-wrap:wrap;gap:8px;
-  font-size:13px;letter-spacing:.08em;color:var(--dim)}
-
-/* ============ RWD / MOTION ============ */
-@media(max-width:900px){
-  .grid,.crewGrid,.wGrid{grid-template-columns:1fr}
-  .bizGrid{grid-template-columns:repeat(2,1fr)}
-  /* 窄螢幕改把「看趨勢」放回文件流，數字才不必為它讓出 62px，否則版面會被撐爆 */
-  .bizStat{padding:16px 14px}
-  .bizStat b{padding-right:0}
-  .bizStat .go{position:static;display:block;margin-bottom:9px}
-  .stats{grid-template-columns:repeat(2,1fr)}
-  .stat:nth-child(2){border-right:none}
-  .stat{border-bottom:1px solid var(--line)}
-  .stat:nth-child(n+3){border-bottom:none}
-  header{flex-wrap:wrap;row-gap:10px}
-  .village,.hero{scroll-margin-top:100px}
-  nav{width:100%;justify-content:space-between;gap:6px;font-size:13px;letter-spacing:.04em}
-  nav a{white-space:nowrap}
-  .chipBtn{position:absolute;top:12px;right:3vw;white-space:nowrap;padding:6px 9px;font-size:12px;letter-spacing:.04em}
-  #clock{display:none}
-  #wings{display:none}
+@media (max-width:820px){
+  body{font-size:16px}
+  .hero p{font-size:17px}
+  .cats{grid-template-columns:repeat(5,1fr)}
+  .cats canvas{width:48px;height:48px}
+  .cats button{font-size:13px}
+  .split,.facts,.works,.live{grid-template-columns:minmax(0,1fr)}
+  .feed{border-left:0;border-top:3px solid var(--ink)}
+  .frame{height:340px}
+  .line{grid-template-columns:1fr;gap:20px}
+  .line li{display:grid;grid-template-columns:64px 1fr;gap:0 18px;padding:0;align-items:start}
+  .line li::before{display:none}
+  .line canvas,.line .box{margin:0}
+  .job,.skills{grid-template-columns:1fr}
+  .skills dd{margin-bottom:10px}
 }
-@media(max-width:520px){
-  .village{margin:10px auto}
-  .villageHead{padding:10px}
-  .villageHead h2{font-size:13px}
-  .villageFrame{aspect-ratio:1}
-  .orderBox{display:block;width:100%;padding:24px 18px}
-  .orderRow{flex-direction:column;align-items:flex-start;gap:2px}
-  .orderRow .k{min-width:0}
-  .hero{padding:9vh 6vw 7vh}
-}
-@media(prefers-reduced-motion:reduce){
-  *{animation:none!important;transition:none!important}
-  #rainBg,#rainFg,#grain{display:none}
-}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<noscript>
-  <style>#rainBg,#rainFg,#grain,#vig,.ticker{display:none!important}
-    .nojs{max-width:760px;margin:0 auto;padding:9vh 6vw;line-height:2}
-    .nojs h2{margin:26px 0 6px}
-    .nojs a{border-bottom:1px solid var(--grndk)}
-    .nojs .k{color:var(--dimmer);letter-spacing:.1em;font-size:13px}</style>
-  <div class="nojs">
-    <div class="k">// 這頁的互動內容需要 JavaScript。以下是純文字版。</div>
-    <h2>陳祺昀（Chen Chi Yun）— AI 應用工程師</h2>
-    <p>台北。5 年資料工程（聯利媒體 TVBS、星展銀行），2 年 iOS 開發，
-      曼徹斯特商學院商業分析碩士。喵盒子創辦人。<br>
-      現在做的事：把 LLM 接上真實資料管線，做成有人真的在用的產品。</p>
-    <h2>聯絡</h2>
-    <p>信箱：<a href="mailto:shironchen@gmail.com">shironchen@gmail.com</a><br>
-      正式履歷：<a href="./resume/">繁中／简中／日本語／English</a><br>
-      GitHub：<a href="https://github.com/shironchen">github.com/shironchen</a><br>
-      LinkedIn：<a href="https://www.linkedin.com/in/chenchiyun">linkedin.com/in/chenchiyun</a><br>
-      喵盒子：<a href="https://www.meowbox.tw/">www.meowbox.tw</a></p>
+<header class="top">
+  <div class="in">
+    <div class="bar">
+      <b>陳祺昀</b>
+      <nav aria-label="頁內導覽">
+        <a href="#village">貓咪村莊</a>
+        <a href="#rag">檢索評測</a>
+        <a href="#shop">喵盒子</a>
+        <a href="#exp">經歷</a>
+        <a href="#contact">聯絡</a>
+      </nav>
+    </div>
+    <div class="hero">
+      <h1>我養了 20 隻貓，<br>牠們每天上班。</h1>
+      <p>我是陳祺昀，人在台北。白天在 TVBS 做資料工程和 LLM 管線，下班後打造一座 AI Agent 村莊，電商、待辦和維運都有貓負責。</p>
+      <div class="go">
+        <a class="btn" href="mailto:shironchen@gmail.com">寫信給我</a>
+        <a class="btn alt" href="#exp">看經歷</a>
+      </div>
+    </div>
   </div>
-</noscript>
-
-<canvas id="rainBg"></canvas>
-<canvas id="rainFg"></canvas>
-<canvas id="grain" width="160" height="90"></canvas>
-<div id="vig"></div>
-
-<header>
-  <a class="brand glitch" href="#village" data-t="陳祺昀">陳祺昀</a>
-  <nav>
-    <a href="#village">村莊</a>
-    <a href="#supply">貨源</a>
-    <a href="#exp">經歷</a>
-    <a href="#works">作品</a>
-    <a href="#biz">戰績</a>
-    <a href="#crew">團隊</a>
-    <a href="#manifesto">宣言</a>
-    <a href="#contact">聯絡</a>
-    <span id="clock">--:--:--</span>
-    <button class="chipBtn" id="sfxChip"
-      title="這頁的背景音樂與音效全部由 Web Audio 即時合成，沒有任何音檔。點一下開啟。">♪ 音效:關</button>
-  </nav>
+  <div class="road"><div class="in">
+    <div class="cats" id="cats" role="group" aria-label="20 隻貓的工作"></div>
+    <p class="say" id="say" aria-live="polite"></p>
+  </div></div>
 </header>
 
 <main>
-    <h1 class="sr-only">陳祺昀（Chen Chi Yun）— AI 應用工程師 · 資料工程 · LLM 應用 · 喵盒子創辦人 · 台北</h1>
-  <section class="village" id="village">
-    <div class="villageHead">
-      <h2>// 像素村莊 · bzteam</h2>
-      <a href="#about">個人簡介 ↓</a>
+<section id="village">
+  <div class="in">
+    <h2>貓出錯了，由另一隻貓查</h2>
+    <p class="lead">Agent 一多，麻煩的不是叫它做事，是它沒做好的時候誰會發現。村莊每 15 分鐘掃一次失敗的差事，接著自己往下走。</p>
+    <ol class="line">
+      <li><span class="box" aria-hidden="true"><svg width="48" height="40" viewBox="0 0 24 20" shape-rendering="crispEdges"><path fill="#7e6148" d="M1 0h22v15H1z"/><path fill="#fffaf3" d="M3 2h18v11H3z"/><path fill="#a8392f" d="M8 4h2v2h2v2h-2v2H8V8H6V6h2zM14 4h2v7h-2z" opacity="0"/><path fill="#a8392f" d="M8 4h2v1h1v1h2V5h1V4h2v2h-1v1h-1v2h1v1h1v2h-2v-1h-1v-1h-2v1h-1v1H8v-2h1V9h1V7H9V6H8z"/><path fill="#7e6148" d="M5 15h2v5H5zM17 15h2v5h-2z"/></svg></span><div><h3>差事沒辦成</h3><p>失敗或逾時的卡，下一輪掃描就會撈到。</p></div></li>
+      <li><canvas class="cat" data-cat="aide"></canvas><div><h3>愛馬仕貓查原因</h3><p>用 Hermes Agent 跑，關在 Docker 容器裡讀紀錄。</p></div></li>
+      <li><canvas class="cat" data-cat="chief"></canvas><div><h3>村長派修</h3><p>決定要改哪裡，再指派給負責的貓。</p></div></li>
+      <li><canvas class="cat" data-cat="vet"></canvas><div><h3>獸醫複診</h3><p>每晚固定檢查，確認排程真的修好了。</p></div></li>
+    </ol>
+    <dl class="facts">
+      <div><dt>不能反悔的事，要我點頭</dt><dd>用 LINE 核可。工具呼叫先過 hook，任務卡有簽章，被改過就拒跑。</dd></div>
+      <div><dt>三種引擎輪流上</dt><dd>自建 Agent Harness 接 Claude Code、Codex 和 Hermes，三台執行器領卡，額度用完自動換。</dd></div>
+      <div><dt>每天檢討一次</dt><dd>愛馬仕貓晚上 9 點提出改進建議。我挑中的才會去改，開 PR 等我合併。</dd></div>
+      <div><dt>花多少錢看得到</dt><dd>模型費用拆到每個功能，每天併進早報。</dd></div>
+    </dl>
+    <div class="live">
+      <div class="frame"><iframe src="https://www.meowpa.com/village?demo=1" title="貓咪村莊即時畫面" loading="lazy"></iframe></div>
+      <div class="feed"><h3>剛剛誰在忙</h3><ul id="feed"></ul></div>
     </div>
-    <div class="villageBody">
-      <div class="villageFrame">
-        <iframe src="https://www.meowpa.com/village?demo=1"
-                title="像素村莊 · AI agent team"></iframe>
+    <p class="more"><a href="https://www.meowpa.com/village">進村莊逛逛</a></p>
+  </div>
+</section>
+
+<section class="tint" id="rag">
+  <div class="in split">
+    <div>
+      <h2>先測了才知道，混合檢索輸了</h2>
+      <p class="lead">貓查資料靠自建的 RAG 知識庫。關鍵字加向量聽起來最穩，用 36 題一測，卻輸給只用向量。</p>
+      <p class="lead">原因是關鍵字清單太長，把只有向量找得到的段落擠了下去。我把排名合併常數從 60 調到 10，混合檢索就追平了，查貨號這類題目也維持全對。</p>
+    </div>
+    <figure>
+      <div class="bars">
+        <div><span>只用關鍵字</span><b>81%</b><i style="--v:81%"></i></div>
+        <div><span>混合，調整前</span><b>89%</b><i style="--v:89%"></i></div>
+        <div><span>只用向量</span><b>97%</b><i style="--v:97%"></i></div>
+        <div class="hit"><span>混合，調整後</span><b>97%</b><i style="--v:97%"></i></div>
       </div>
-      <div class="villageFeed">
-        <h3>最近誰在動</h3>
-        <div id="villageActs"></div>
-      </div>
+      <figcaption>正確文件出現在前 5 名的比例。調整前後差 3 題。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="shop">
+  <div class="in split">
+    <figure>
+      <div class="cols" id="cols"></div>
+      <div class="mon" id="mon"></div>
+      <figcaption>2026 年蝦皮賣場每月銷售額（萬元），含未付款訂單。</figcaption>
+    </figure>
+    <div>
+      <h2>喵盒子的雜事，貓來做</h2>
+      <p class="lead">我創辦的寵物電商喵盒子，前七個月賣了 257 萬，訂單是去年同期的 4.6 倍。</p>
+      <p class="lead">點收、對帳、發票和分紅，由 Claude 代理接進 LINE 和 Google Sheets。估算每個月省下 20 小時行政。</p>
+      <p class="lead"><a href="https://www.meowbox.tw/">逛喵盒子</a></p>
     </div>
-    <div class="villageStats">
-      <div><b>20</b><span>AI 角色</span></div>
-      <div><b>3</b><span>台執行器</span></div>
-      <div><b>34</b><span>個排程有失敗告警</span></div>
-      <div><b>2,183</b><span>自動化測試</span></div>
+  </div>
+</section>
+
+<section class="tint">
+  <div class="in">
+    <h2>還做了這些</h2>
+    <ul class="works">
+      <li><h3><a href="https://www.meowba.com/">喵吧 Meowba</a></h3><p>開瀏覽器就能玩的連線遊戲。守塔的難度用上萬隊模擬調出來。</p></li>
+      <li><h3>漢堡速速 BurFa</h3><p>把訪談自動粗剪成 Premiere 時間軸。66 分鐘的素材判剪 151 段，已經交給剪輯師用。</p></li>
+      <li><h3>bzbot 台股分析</h3><p>把 20 年行情整理進 BigQuery。AI 選股做出來後回測不夠好，我自己把它下架。</p></li>
+      <li><h3>MimiMao、LetsPushUp</h3><p>兩款上架 App Store 的 iOS App，寵物交友和健身社群。</p></li>
+    </ul>
+  </div>
+</section>
+
+<section id="exp">
+  <div class="in">
+    <h2>經歷</h2>
+    <div class="jobs">
+      <div class="job"><span>2023.11 至今</span><div><h3>聯利媒體 TVBS，資深數據工程師</h3><ul>
+        <li>擔任數據團隊技術 PM，對接產品、行銷、會員與 YouTube 部門，從釐清需求做到交付。</li>
+        <li>用 dbt 呼叫 Vertex AI Gemini 做文章斷詞，只處理新增與異動的文章，先去重省 token，失敗自動重跑。</li>
+        <li>每天把 Google Drive 文件同步到公司 chatbot 的 RAG 知識庫。</li>
+        <li>讓 Claude Code、Cursor、Codex 分工寫程式並互相審查，評分達標才送 PR；自建 ClickUp MCP Server。</li>
+        <li>以 Airflow 取代人工撈廣告報表，主導上游 API 由 SOAP 改為 REST。</li>
+        <li>把多個網站的用戶 ID 整併成共用 dbt 模型，以 Terraform 管理雲端平台。</li>
+      </ul></div></div>
+      <div class="job"><span>2022.06 – 2023.10</span><div><h3>星展銀行，資深數據工程師</h3><ul>
+        <li>負責併入花旗的信用卡業績管理系統，整合廠商資料流、CI/CD 與 SSO。</li>
+        <li>以 PySpark 每日處理 1,000 萬筆以上資料，並把 50 多支 SAS 程式遷到 Spark。</li>
+        <li>開發信用卡盜刷儀表板，供風控團隊設計偵測規則。</li>
+      </ul></div></div>
+      <div class="job"><span>2021.11 – 2022.05</span><div><h3>神策數據，數據分析師</h3><ul><li>協助客戶規劃用戶行為採集，以 SQL 建立用戶標籤做分群營運。</li></ul></div></div>
+      <div class="job"><span>2020.07 – 2021.11</span><div><h3>英國曼徹斯特商學院，商業分析碩士</h3></div></div>
+      <div class="job"><span>2017.10 – 2019.07</span><div><h3>百維科技、大聲公行動、Cybilltek（菲律賓），iOS 工程師</h3><ul>
+        <li>建立 App 簽名、打包到上架的 CI/CD，每週省下約 20 小時。</li>
+        <li>參與「車麻吉」開發，App Store 總排行第 7、導航類第 1。</li>
+        <li>在菲律賓的六人團隊全英文協作，把 App 崩潰率從 8% 降到 1%。</li>
+      </ul></div></div>
     </div>
-  </section>
-
-  <div class="ticker"><div class="tickIn" id="tick"></div></div>
-
-  <section class="hero" id="about">
-    <div class="over">// 個人檔案 — 陳祺昀（BZ）· AI 應用工程師 · 喵盒子創辦人 · 台北</div>
-    <div class="h1">AI<br>工程師_</div>
-    <p class="sub">白天在電視台搬資料，晚上在電商倉庫搬貨。
-      交貨準時，全年無休。</p>
-    <div class="openTo"><span class="dotLive"></span>目前開放機會：<b>AI 應用工程師／資料工程師</b>　·　台北　·　歡迎直接來信</div>
-    <div class="heroBtns">
-      <a class="btn solid" href="#supply">看貨</a>
-      <a class="btn" href="#contact">找我談</a>
-      <a class="btn meow" href="https://www.meowbox.tw/" target="_blank" rel="noopener">喵盒子 www.meowbox.tw ↗</a>
-    </div>
-  </section>
-
-  <section class="stats">
-    <div class="stat"><b>20</b><span>AI 角色 · 貓咪村莊</span></div>
-    <div class="stat"><b>97%</b><span>RAG 前 5 名命中率 · 36 題題庫</span></div>
-    <div class="stat"><b>257萬</b><span>蝦皮賣場營收 · 2026 前七月</span></div>
-    <div class="stat"><b>20 小時</b><span>每月省下的電商行政 · 估算</span></div>
-  </section>
-
-  <section class="supply" id="supply">
-    <h2>// 貨源</h2>
-    <p class="secSub">三種身分，同一個人。資料工程、全端開發、電商營運，全部實戰在線。</p>
-    <div class="grid" id="grid"></div>
-  </section>
-
-  <section class="exp" id="exp">
-    <div class="expWrap">
-      <h2>// 工作經驗</h2>
-      <p class="secSub">從菲律賓的 iOS 實習，一路走到銀行與電視台的數據工程。</p>
-      <div class="tl" id="tl"></div>
-    </div>
-  </section>
-
-  <section class="works" id="works">
-    <h2>// 個人作品</h2>
-    <p class="secSub">下班後自己養的東西。</p>
-    <div class="wGrid" id="wGrid"></div>
-  </section>
-
-  <section class="biz" id="biz">
-    <div class="bizWrap">
-      <h2>// 數據戰績 — 喵盒子蝦皮賣場</h2>
-      <p class="secSub">選品、定價、上架節奏都用數據決定，回頭客靠社群經營養出來。<br>點任一指標板塊，展開該項目的每月趨勢圖。</p>
-      <div class="bizGrid" id="bizGrid"></div>
-      <div class="panel closed" id="bizPanel">
-        <button class="panelHead" id="bizToggle" aria-expanded="false" aria-controls="bizBody">
-          <span id="bizTitle">meowbox@shopee:~$ 點上方指標展開趨勢</span>
-          <span class="caret">▾</span>
-        </button>
-        <div class="panelBody" id="bizBody" style="max-height:0">
-          <div class="chartWrap" id="chartWrap">
-            <svg id="chart" role="img" aria-label="每月營運數據折線圖"></svg>
-            <div class="tip" id="tip"></div>
-          </div>
-          <div class="chartHint">滑過或點圖表查各月數字 · 點上方板塊換指標，再點一次收合</div>
-        </div>
-      </div>
-      <p class="bizNote">資料來源：蝦皮賣場後台銷售報表，統計期間 2026/01/01–2026/07/31。<br>
-        板塊數字為<b>全部訂單</b>口徑（257.4 萬 · 4,798 筆）；若只計<b>已付款訂單</b>為 237.6 萬 · 4,435 筆。<br>
-        轉換率兩種分母都列出來：訪客轉換率＝訂單 ÷ 賣場訪客（5.30%）；商品點擊轉換率＝訂單 ÷ 商品點擊（3.04%，蝦皮後台原始口徑）。</p>
-    </div>
-  </section>
-
-  <section class="crew" id="crew">
-    <h2>// 我的團隊 — bzteam</h2>
-    <p class="secSub">20 個 AI 角色，這裡介紹 6 個。派工中心在 Cloud Run，三台執行器領卡做事，結果走 LINE 回報。</p>
-    <div class="crewGrid" id="crewGrid"></div>
-    <div class="opsLog">
-      <div class="opsBar">bzteam@cloudrun:~$ crontab -l · 每日排程</div>
-      <div class="opsBody" id="opsBody"></div>
-    </div>
-  </section>
-
-  <section class="manifesto" id="manifesto">
-    <pre id="wings"></pre>
-    <div class="in">
-      <h2>// 宣言</h2>
-      <div class="big">我搬資料，安靜地搬。</div>
-      <p>白天供貨給電視台，晚上供貨給自己。<br>
-        不賣訂閱，不加雜質，管線一旦點火就不熄。<br>
-        出了問題不會等你發現——它自己會傳 LINE 認錯。<br>
-        <span class="goal">現在的目標：AI 應用工程師——把 LLM 接上真實資料，做成有人真的在用的東西。</span></p>
-    </div>
-  </section>
-
-  <section class="contact" id="contact">
-    <h2>// 下單</h2>
-    <div class="orderBox">
-      <div class="orderRow"><span class="k">GITHUB</span>
-        <a href="https://github.com/shironchen" target="_blank" rel="noopener">github.com/shironchen</a></div>
-      <div class="orderRow"><span class="k">正式履歷</span>
-        <a href="./resume/">正式履歷 — 繁中／简中／日本語／English</a></div>
-      <div class="orderRow"><span class="k">喵盒子</span>
-        <a href="https://www.meowbox.tw/" target="_blank" rel="noopener">www.meowbox.tw — 喵盒子．貓咪互助地圖（我創辦的）</a></div>
-      <div class="orderRow"><span class="k">信箱</span>
-        <a href="mailto:shironchen@gmail.com">shironchen@gmail.com</a></div>
-      <div class="orderRow"><span class="k">LINKEDIN</span>
-        <a href="https://www.linkedin.com/in/chenchiyun" target="_blank" rel="noopener">linkedin.com/in/chenchiyun</a></div>
-    </div>
-  </section>
+    <dl class="skills">
+      <dt>AI 應用</dt><dd>Multi-Agent、Agent Harness、Hermes、MCP、RAG、Evaluation、Guardrails、Claude Code、Codex、Gemini API</dd>
+      <dt>資料工程</dt><dd>Python、SQL、BigQuery、dbt、Airflow、PySpark、PostgreSQL、Firestore、Pub/Sub</dd>
+      <dt>軟體工程</dt><dd>GCP、Terraform、Docker、FastAPI、Pytest、GitHub Actions、JavaScript</dd>
+      <dt>語言</dt><dd>中文母語、英文 IELTS 6.5、日文 N2</dd>
+    </dl>
+  </div>
+</section>
 </main>
 
-<footer>
-  <span>陳祺昀 V1.0 · 純手工 vanilla — 歡迎看原始碼</span>
-  <span>無 cookie · 無追蹤 · 無廣告</span>
+<footer class="end" id="contact">
+  <section style="padding-bottom:0"><div class="in">
+    <h2>我在找 AI 應用工程師的工作</h2>
+    <p class="lead">想跟使用的人坐在一起，找出值得改的流程，做出來，再看它有沒有真的被用。</p>
+    <ul>
+      <li><a href="mailto:shironchen@gmail.com">shironchen@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/chenchiyun">LinkedIn</a></li>
+      <li><a href="https://github.com/shironchen">GitHub</a></li>
+    </ul>
+  </div></section>
+  <div class="road"><canvas class="cat" data-cat="courier"></canvas></div>
 </footer>
 
 <script>
 'use strict';
-const $=s=>document.querySelector(s);
-const R=(a,b)=>a+Math.random()*(b-a);
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-/* ---------------- ASCII RENDER (canvas → luminance → glyphs) ---------------- */
-let _ac=null,_ag=null;
-function asciiRender(cols,rows,drawFn,charset){
-  charset=charset||' .:!*#%@';
-  if(!_ac){_ac=document.createElement('canvas');
-    _ag=_ac.getContext('2d',{willReadFrequently:true});}
-  _ac.width=cols;_ac.height=rows;
-  const g=_ag;
-  g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;
-  g.fillStyle='#000';g.fillRect(0,0,cols,rows);
-  g.fillStyle='#fff';g.strokeStyle='#fff';g.lineWidth=1;
-  drawFn(g,cols,rows);
-  const d=g.getImageData(0,0,cols,rows).data;
-  let out='';
-  for(let y=0;y<rows;y++){
-    for(let x=0;x<cols;x++){
-      const v=d[(y*cols+x)*4]/255;
-      out+=charset[Math.min(charset.length-1,(v*charset.length)|0)];
-    }
-    out+='\n';
-  }
-  return out;
-}
-function circ(g,x,y,r,fill){g.beginPath();g.arc(x,y,r,0,7);fill?g.fill():g.stroke();}
-
-/* ---------------- PROJECT CARD ART ---------------- */
-const ART={
-  data(g,w,h){ /* 資料管線：幹管 + 立管 + 閥 */
-    for(let i=0;i<3;i++){const y=h*(.25+i*.25);
-      g.fillRect(w*.08,y-1,w*.84,3);
-      circ(g,w*(.2+i*.28),y,3,true);}
-    g.fillRect(w*.3,h*.25,3,h*.5);
-    g.fillRect(w*.66,h*.5,3,h*.25);
-  },
-  full(g,w,h){ /* 全端：手機 ↔ 伺服器堆疊 */
-    g.strokeRect(w*.07,h*.16,w*.25,h*.68);
-    g.fillRect(w*.115,h*.24,w*.16,h*.42);
-    circ(g,w*.195,h*.75,2.2,true);
-    g.fillRect(w*.34,h*.48,w*.15,2);
-    for(let i=0;i<3;i++){
-      g.strokeRect(w*.53,h*(.2+i*.24),w*.38,h*.16);
-      circ(g,w*.59,h*(.28+i*.24),2,true);
-      g.fillRect(w*.66,h*(.27+i*.24),w*.18,2);
-    }
-  },
-  meowbox(g,w,h){ /* 貓 */
-    circ(g,w/2,h*.58,h*.32,true);
-    g.beginPath();g.moveTo(w*.32,h*.42);g.lineTo(w*.3,h*.08);g.lineTo(w*.46,h*.32);g.fill();
-    g.beginPath();g.moveTo(w*.68,h*.42);g.lineTo(w*.7,h*.08);g.lineTo(w*.54,h*.32);g.fill();
-    g.fillStyle='#000';
-    g.fillRect(w*.4,h*.52,3,5);g.fillRect(w*.58,h*.52,3,5);
-    g.fillRect(w*.485,h*.66,4,3);
-  }
+/* 貓的畫法與毛色和村莊同一份（bzteam village render.js 的 drawCatBody），改村莊配色時這裡要跟著改 */
+const CATS={
+  aide:['愛馬仕貓','差事失敗先由我查原因，平常也幫忙查資料、比價。',['#c9b8a6','#fbf7f1','#8a7560']],
+  chief:['村長','想不到該找誰就找我，我來派工。',['#e09a3f','#f6d9a8','#c47728']],
+  merchant:['電商貓','蝦皮、官網和 iOPEN 的上架、原價、庫存。',['#6b4f38','#a97c50','#3f2f22']],
+  adcat:['數據貓','營收、銷量、毛利和廣告成效，我只讀不改。',['#4f8a83','#e6f2ef','#356a63']],
+  buyer:['採購貓','1688 訂單、集運、點收和補貨。',['#7f9a5c','#eef3e3','#5d7540']],
+  promo:['行銷貓','優惠券、限時特賣和賣場佈置。',['#d76a7c','#fbe9ec','#b04a5c']],
+  accountant:['會計貓','喵盒子的發票都歸我。',['#1f6b4a','#f3f7f1','#145238']],
+  helper:['打雜貓','人力時數、月初結帳，沒人管的先放我這。',['#9aa0a6','#f1f2f3','#72787e']],
+  sitecat:['官網貓','看官網數字，補內容、開新頁面。',['#4a86c5','#e8f1fa','#2f6199']],
+  social:['社群貓','顧 FB 社團，記得每個社團的規矩。',['#d98b6a','#fbeee4','#b8644a']],
+  sre:['sre貓','電腦變慢、磁碟快滿，交給我健檢。',['#7d8a96','#e9edf0','#5b6772']],
+  gamedev:['遊戲貓','喵吧的新功能、手感和 bug。',['#8f7fc4','#f3effa','#6b5aa3']],
+  deckcat:['設計貓','圖片、簡報和插畫。',['#9b785c','#f0e7d6','#7e6148']],
+  editor:['剪輯貓','腳本、分鏡、剪輯和短影音。',['#c0504d','#fbeeee','#7a2e2c']],
+  courier:['郵差貓','LINE、郵件和論壇，對外的文字由我送。',['#eec27b','#fae9c8',null]],
+  bookkeeper:['記帳貓','記一筆，或問花了多少。',['#a97c50','#e3cfae','#7a5636']],
+  clerk:['行政貓','繳費、續約、證件到期，我先提醒。',['#4b5a8a','#eceff7','#34406a']],
+  advisor:['顧問喵','聊職涯，也聊哪個 AI 點子值得試。',['#987957','#fff1ca','#59453a']],
+  analyst:['股神貓','台指期的盤勢顧問，只畫邊界，不預測。',['#e0a04a','#f7f2e6','#4a4038']],
+  tvbsdev:['打卡貓','管打卡日曆。',['#e0913f','#f5d3a4','#c26f2a']],
+  vet:['獸醫','',['#eeeae2','#ffffff','#6a9fc0']]
 };
-
-/* ---------------- THE SUPPLY ---------------- */
-const GOODS=[
-  {id:'data',name:'數據工程師',tag:'正職本業 · 5 年',
-   desc:'5 年資料工程經驗（星展銀行、聯利媒體 TVBS），曼徹斯特商學院商業分析碩士。BigQuery 倉儲、dbt + Airflow 建管線、Terraform 管 Infra，每日穩定蒐集百萬級用戶事件。',
-   chips:['GCP','BIGQUERY','DBT','TERRAFORM','PYTHON','SQL']},
-  {id:'full',name:'全端工程師',tag:'2 年 iOS 開發',
-   desc:'2 年 iOS 開發經驗，前後端自己收尾。Swift 上架 App、FastAPI 寫服務、Supabase／Firestore 存資料、Cloud Run 部署，前端純手工不吃框架。',
-   chips:['SWIFT','IOS','FASTAPI','SUPABASE','CLOUD RUN','JS']},
-  {id:'meowbox',name:'寵物電商',tag:'創辦人 · 喵盒子',
-   desc:'喵盒子 www.meowbox.tw 創辦人。選品、定價、上架節奏都用數據決定，回頭客靠社群經營養出來，近月營收破 40 萬。',
-   chips:['FOUNDER','電商營運','數據選品','SUPABASE'],link:'https://www.meowbox.tw/'}
-];
-(function buildGrid(){
-  const grid=$('#grid');
-  for(const p of GOODS){
-    const el=document.createElement('article');
-    el.className='card';
-    el.innerHTML='<pre class="art"></pre>'
-      +'<div class="cardHead"><h3>'+p.name+'</h3><span class="tag">'+p.tag+'</span></div>'
-      +'<p>'+p.desc+'</p>'
-      +'<div class="chips">'+p.chips.map(c=>'<span>'+c+'</span>').join('')+'</div>';
-    el.querySelector('.art').textContent=asciiRender(46,20,ART[p.id]);
-    if(p.id==='meowbox'){
-      el.classList.add('feat');
-      el.insertAdjacentHTML('afterbegin','<span class="ribbon">自家貨</span>');
-    }
-    if(p.link){
-      el.style.cursor='pointer';
-      el.addEventListener('click',()=>window.open(p.link,'_blank','noopener'));
-    }
-    grid.appendChild(el);
-  }
-})();
-
-/* ---------------- 工作經驗 ---------------- */
-(function buildExp(){
-  const JOBS=[
-    {w:'2023.11 — 現在',t:'聯利媒體 TVBS · 資深數據工程師',d:[
-      '擔任數據團隊技術 PM，對接產品、行銷、會員與 YouTube 部門，從釐清需求、設計方案到交付與審查。',
-      'LLM 斷詞管線：dbt 呼叫 Vertex AI Gemini，只處理新增與異動文章，先去重控制 token 成本，失敗自動重跑。',
-      '知識庫 RAG：每日把 Google Drive 文件同步到公司 chatbot 的知識庫，單檔失敗不影響整批。',
-      'AI 協作開發：Claude Code、Cursor、Codex 分工實作與互審，評分達標才送 PR；自建 ClickUp MCP Server。',
-      '廣告數據管線：以 Airflow 取代人工撈表，並主導上游 API 由 SOAP 改為 REST。',
-      '跨品牌用戶識別：把多站 CDP 的裝置、匿名與會員 ID 整併成共用 dbt 模型；以 Terraform 治理雲端平台。']},
-    {w:'2022.06 — 2023.10',t:'星展銀行 · 資深數據工程師',d:[
-      '串接花旗信用卡業績管理系統（VB.NET），整合廠商資料流、CI/CD 與 SSO 規範，涵蓋 300+ 資料結構、100+ 預存程序（MSSQL）與 5 個系統環境。',
-      '依星展 SDLC 流程，以 PySpark、SparkSQL 處理每日 1,000 萬+ 筆資料。',
-      '接手信用卡盜刷儀表板（Dash），供風控團隊設計 CEP 偵測規則，並大幅縮短百萬筆資料的處理時間。']},
-    {w:'2021.11 — 2022.05',t:'神策數據 · 數據分析師',d:[
-      '負責 CDP 產品售後服務，深入理解客戶業務痛點，提供諮詢服務與專題分析報告。',
-      '學習行業經驗與方法論，並設計採集用戶行為的方案，協助客戶部署工具。',
-      '用 SQL 建立用戶標籤，改善精細化運營策略與用戶流失狀況。']},
-    {w:'2020.07 — 2021.11',t:'英國曼徹斯特商學院 · 商業分析碩士',edu:1,d:[
-      '運籌學與風險分析 MSc。Python、R、機器學習、風險分析與最佳化。']},
-    {w:'2019.01 — 2019.07',t:'百維科技 · iOS 資深工程師',d:[
-      '建構 CI/CD 應用程式簽名、打包、上架自動化系統，節省每週約 20 小時人力成本。',
-      '負責聊天（單聊、群聊）與維護三個 iOS App，處理網頁交互除錯，加入帳戶加密與 VR 視頻功能。']},
-    {w:'2018.06 — 2019.01',t:'大聲公行動 · iOS 初級工程師',d:[
-      '在程序中嵌入至少 100 種行為追蹤代碼，協助分析用戶心理。',
-      '參與 15 人敏捷開發流程，實作超過 50 種動畫介面與流程優化後，將「車麻吉」推升至 App Store 總排行第 7 名、導航類第 1 名。']},
-    {w:'2017.10 — 2018.06',t:'Cybilltek Software Inc.（菲律賓）· iOS 初級工程師',d:[
-      '與六人移動端小組全英文溝通，開發兩款運動遊戲類 iOS App。',
-      '與設計師密切合作實現約 10 種功能；與測試工程師合作，將崩潰率從 8% 降到 1%。']}
-  ];
-  $('#tl').innerHTML=JOBS.map(j=>
-    '<div class="job'+(j.edu?' edu':'')+'"><div class="when">'+j.w+'</div>'
-    +'<h3>'+j.t+'</h3><ul>'+j.d.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>').join('');
-})();
-
-/* ---------------- 個人作品 ---------------- */
-(function buildWorks(){
-  const W=[
-    {n:'貓咪村莊 bzteam',t:'Multi-Agent 自動化平台',u:'https://www.meowpa.com/village?demo=1',
-     d:'20 個角色代理由村長派工、LINE 審批，分擔電商、待辦與維運。自建 Agent Harness，整合 Hermes、Claude Code、Codex；不可逆動作要人工核可，工具呼叫先過 hook。',
-     c:['MULTI-AGENT','HERMES','MCP','RAG','FASTAPI']},
-    {n:'喵吧 Meowba',t:'連線網頁遊戲',u:'https://www.meowba.com/',
-     d:'瀏覽器就能玩的連線遊戲。用上萬隊回測調整守塔難度。',
-     c:['NODE.JS','WEBSOCKET','CLOUD RUN']},
-    {n:'漢堡速速 BurFa',t:'訪談自動粗剪',
-     d:'本機 Whisper 聽打、自動粗剪訪談並輸出 Premiere 時間軸，66 分鐘素材判剪 151 段，已交付剪輯師。',
-     c:['WHISPER','PYTHON','PREMIERE']},
-    {n:'喵盒子 meowbox.tw',t:'創辦人 · 貓咪互助地圖',u:'https://www.meowbox.tw/',
-     d:'貓咪互助地圖與寵物電商。純 vanilla HTML/CSS/JS + Supabase，從第一行 code 到上線營運一手包。',
-     c:['VANILLA JS','SUPABASE','電商營運']},
-    {n:'BZBOT',t:'台股分析',
-     d:'2,394 檔、20 年行情匯入 BigQuery。AI 選股回測後表現不夠好，所以自己下架。',
-     c:['BIGQUERY','FASTAPI','SUPABASE']},
-    {n:'MimiMao · LetsPushUp',t:'iOS 上架 App',
-     d:'寵物交友平台與健身社群，兩款皆已上架 App Store。',
-     c:['SWIFT','IOS']},
-    {n:'本站',t:'你正在看的這頁',
-     d:'單檔 vanilla HTML，零依賴零 build。音樂與音效全部 Web Audio 即時合成，圖表是手寫 SVG。歡迎看原始碼。',
-     c:['VANILLA JS','WEB AUDIO','SVG']}
-  ];
-  $('#wGrid').innerHTML=W.map(w=>{
-    const inner='<h3>'+w.n+(w.u?' ↗':'')+'</h3><span class="wt">'+w.t+'</span>'
-      +'<p>'+w.d+'</p><div class="chips">'+w.c.map(c=>'<span>'+c+'</span>').join('')+'</div>';
-    return w.u
-      ? '<a class="work" href="'+w.u+'" target="_blank" rel="noopener">'+inner+'</a>'
-      : '<div class="work">'+inner+'</div>';
-  }).join('');
-})();
-
-/* ---------------- BIZ：指標板塊 + 可收合互動折線圖 ---------------- */
-(function biz(){
-  /* 後台匯出報表（全部訂單）逐月數字；ref = 當月退款率 */
-  const D=[
-    {m:'2026/01',rev:343027,ord:669,aov:512.75,cvr:3.20,vis:13285,clk:20883,rfo:7,ref:1.05},
-    {m:'2026/02',rev:357897,ord:685,aov:522.48,cvr:3.31,vis:12296,clk:20692,rfo:6,ref:0.88},
-    {m:'2026/03',rev:313591,ord:592,aov:529.71,cvr:2.89,vis:11872,clk:20519,rfo:6,ref:1.01},
-    {m:'2026/04',rev:416878,ord:779,aov:535.15,cvr:3.28,vis:12837,clk:23743,rfo:6,ref:0.77},
-    {m:'2026/05',rev:381657,ord:686,aov:556.35,cvr:2.86,vis:13280,clk:24023,rfo:4,ref:0.58},
-    {m:'2026/06',rev:358724,ord:637,aov:563.15,cvr:2.92,vis:12532,clk:21779,rfo:4,ref:0.63},
-    {m:'2026/07',rev:402237,ord:750,aov:536.32,cvr:2.84,vis:14351,clk:26401,rfo:7,ref:0.93}
-  ];
-  /* 訪客轉換率由原始欄位現算，避免手抄出錯 */
-  D.forEach(d=>{d.vcr=d.ord/d.vis*100;});
-  const MET={
-    rev:{t:'銷售額',f:v=>(v/10000).toFixed(1)+' 萬',ax:v=>(v/10000).toFixed(0)+'萬',
-      sub:d=>d.ord+' 筆訂單 · 客單價 NT$'+d.aov.toFixed(0)},
-    ord:{t:'訂單數',f:v=>v+' 筆',ax:v=>v.toFixed(0),
-      sub:d=>'銷售額 '+(d.rev/10000).toFixed(1)+' 萬'},
-    vcr:{t:'訪客轉換率',f:v=>v.toFixed(2)+' %',ax:v=>v.toFixed(1)+'%',
-      sub:d=>d.vis.toLocaleString()+' 訪客 → '+d.ord+' 單'},
-    cvr:{t:'商品點擊轉換率',f:v=>v.toFixed(2)+' %',ax:v=>v.toFixed(1)+'%',
-      sub:d=>d.clk.toLocaleString()+' 次點擊 → '+d.ord+' 單'},
-    aov:{t:'客單價',f:v=>'NT$ '+v.toFixed(0),ax:v=>v.toFixed(0),
-      sub:d=>d.ord+' 筆訂單 · 銷售額 '+(d.rev/10000).toFixed(1)+' 萬'},
-    clk:{t:'商品點擊',f:v=>v.toLocaleString(),ax:v=>(v/1000).toFixed(0)+'k',
-      sub:d=>d.vis.toLocaleString()+' 位訪客帶來'},
-    vis:{t:'賣場訪客',f:v=>v.toLocaleString(),ax:v=>(v/1000).toFixed(0)+'k',
-      sub:d=>'帶來 '+d.clk.toLocaleString()+' 次商品點擊'},
-    ref:{t:'退款率',f:v=>v.toFixed(2)+' %',ax:v=>v.toFixed(1)+'%',
-      sub:d=>d.rfo+' 筆退款 / '+d.ord+' 筆訂單'}
-  };
-  /* 板塊：點哪一塊就看哪一條線。轉換率兩種分母都攤開，不含糊 */
-  const TILES=[
-    {k:'rev',b:'NT$ 257萬',s:'2026 前七個月銷售額',i:'4,798 筆 · 全部訂單口徑'},
-    {k:'ord',b:'+363%',s:'訂單數年增',i:'比 2025 同期'},
-    {k:'vcr',b:'5.30%',s:'訪客轉換率',i:'9.0 萬訪客 → 4,798 單'},
-    {k:'cvr',b:'3.04%',s:'商品點擊轉換率',i:'15.8 萬次點擊 → 4,798 單'},
-    {k:'aov',b:'NT$ 536',s:'平均客單價',i:'靠組合包與加購拉高'},
-    {k:'clk',b:'15.8萬',s:'商品點擊數',i:'2026 前七個月'},
-    {k:'vis',b:'9.0萬',s:'賣場訪客數',i:'2026 前七個月'},
-    {k:'ref',b:'0.83%',s:'退款率',i:'40 / 4,798 筆'}
-  ];
-  const NS='http://www.w3.org/2000/svg';
-  const grid=$('#bizGrid'),svg=$('#chart'),wrap=$('#chartWrap'),tip=$('#tip');
-  const panel=$('#bizPanel'),body=$('#bizBody'),tog=$('#bizToggle'),title=$('#bizTitle');
-  let key=null,X=[],Y=[],geo=null;
-
-  grid.innerHTML=TILES.map(t=>
-    '<button class="bizStat" data-k="'+t.k+'" aria-controls="bizBody">'
-    +'<span class="go">▸ 看趨勢</span><b>'+t.b+'</b>'
-    +'<span>'+t.s+'</span><span><i>'+t.i+'</i></span></button>').join('');
-
-  function mk(n,a){const e=document.createElementNS(NS,n);
-    for(const q in a)e.setAttribute(q,a[q]);return e;}
-
-  function draw(animate){
-    const m=MET[key];
-    const W=Math.max(280,wrap.clientWidth-32);
-    const H=Math.max(190,Math.min(330,Math.round(W*0.42)));
-    const PL=W<420?42:56,PR=14,PT=16,PB=28;
-    const iw=W-PL-PR,ih=H-PT-PB;
-    const vals=D.map(d=>d[key]);
-    let mn=Math.min(...vals),mx=Math.max(...vals);
-    const pad=(mx-mn)*0.22||mx*0.1;
-    mn=Math.max(0,mn-pad);mx=mx+pad;
-    X=D.map((_,i)=>PL+iw*(i/(D.length-1)));
-    Y=D.map(d=>PT+ih*(1-(d[key]-mn)/(mx-mn)));
-    geo={PL:PL,iw:iw,vw:iw+PL+PR};
-
-    svg.setAttribute('viewBox','0 0 '+W+' '+H);
-    svg.setAttribute('width',W);svg.setAttribute('height',H);
-    while(svg.firstChild)svg.removeChild(svg.firstChild);
-
-    const defs=mk('defs');
-    const g=mk('linearGradient',{id:'gAmb',x1:0,y1:0,x2:0,y2:1});
-    g.appendChild(mk('stop',{offset:'0%','stop-color':'#ffb648','stop-opacity':'.28'}));
-    g.appendChild(mk('stop',{offset:'100%','stop-color':'#ffb648','stop-opacity':'0'}));
-    defs.appendChild(g);svg.appendChild(defs);
-
-    for(let i=0;i<=4;i++){
-      const y=PT+ih*i/4,v=mx-(mx-mn)*i/4;
-      svg.appendChild(mk('line',{class:'gridline',x1:PL,y1:y,x2:PL+iw,y2:y}));
-      const t=mk('text',{class:'axtx',x:PL-8,y:y+3.5,'text-anchor':'end'});
-      t.textContent=m.ax(v);svg.appendChild(t);
-    }
-    D.forEach((d,i)=>{
-      const t=mk('text',{class:'axtx',x:X[i],y:PT+ih+18,'text-anchor':'middle'});
-      t.textContent=d.m.slice(5);svg.appendChild(t);
-    });
-
-    let ap='M'+X[0]+','+(PT+ih);
-    D.forEach((_,i)=>{ap+=' L'+X[i]+','+Y[i];});
-    ap+=' L'+X[X.length-1]+','+(PT+ih)+' Z';
-    svg.appendChild(mk('path',{class:'area',d:ap}));
-
-    const line=mk('path',{class:'pline',d:'M'+X.map((x,i)=>x+','+Y[i]).join(' L')});
-    svg.appendChild(line);
-    if(animate&&!RM){
-      const L=line.getTotalLength();
-      line.style.strokeDasharray=L;line.style.strokeDashoffset=L;
-      requestAnimationFrame(()=>{line.classList.add('anim');line.style.strokeDashoffset=0;});
-    }
-    D.forEach((_,i)=>svg.appendChild(mk('circle',{class:'dot',cx:X[i],cy:Y[i],r:3.5})));
-    svg.appendChild(mk('line',{class:'hair',id:'hair',x1:0,y1:PT,x2:0,y2:PT+ih}));
-    svg.appendChild(mk('circle',{class:'hdot',id:'hdot',cx:0,cy:0,r:5.5}));
-  }
-
-  function show(i){
-    if(!geo)return;
-    const m=MET[key],d=D[i];
-    const hair=svg.querySelector('#hair'),hd=svg.querySelector('#hdot');
-    hair.setAttribute('x1',X[i]);hair.setAttribute('x2',X[i]);
-    hd.setAttribute('cx',X[i]);hd.setAttribute('cy',Y[i]);
-    tip.innerHTML='<div class="tm">'+d.m+'</div><b>'+m.f(d[key])+'</b>'
-      +'<div class="sub">'+m.sub(d)+'</div>';
-    wrap.classList.add('live');
-    const sc=(wrap.clientWidth-32)/geo.vw;
-    const px=16+X[i]*sc,py=16+Y[i]*sc;
-    const tw=tip.offsetWidth,th=tip.offsetHeight;
-    let L=Math.max(8,Math.min(wrap.clientWidth-tw-8,px-tw/2));
-    let T=py-th-14;if(T<4)T=py+16;
-    tip.style.left=L+'px';tip.style.top=T+'px';
-  }
-  function hide(){wrap.classList.remove('live');}
-  function locate(ev){
-    if(!geo)return;
-    const r=svg.getBoundingClientRect();
-    const x=(ev.clientX-r.left)/r.width*geo.vw;
-    let best=0,bd=1e9;
-    X.forEach((xx,i)=>{const dd=Math.abs(xx-x);if(dd<bd){bd=dd;best=i;}});
-    show(best);
-  }
-  wrap.addEventListener('pointermove',locate);
-  wrap.addEventListener('pointerdown',locate);
-  wrap.addEventListener('pointerleave',hide);
-
-  let expT=null;
-  function expand(){
-    panel.classList.remove('closed');
-    body.style.maxHeight=body.scrollHeight+'px';
-    /* transitionend 不保證觸發（reduced-motion／背景分頁），用計時器保底解除限制，
-       否則圖表底部會被 max-height 切掉 */
-    clearTimeout(expT);
-    expT=setTimeout(()=>{body.style.maxHeight='none';},420);
-    body.addEventListener('transitionend',()=>{clearTimeout(expT);body.style.maxHeight='none';},{once:true});
-    tog.setAttribute('aria-expanded','true');
-  }
-  function collapse(){
-    hide();clearTimeout(expT);
-    body.style.maxHeight=body.scrollHeight+'px';
-    requestAnimationFrame(()=>{panel.classList.add('closed');body.style.maxHeight='0px';});
-    tog.setAttribute('aria-expanded','false');
-    key=null;geo=null;
-    grid.querySelectorAll('.bizStat').forEach(b=>b.classList.remove('on'));
-    title.textContent='meowbox@shopee:~$ 點上方指標展開趨勢';
-  }
-
-  grid.addEventListener('click',e=>{
-    const btn=e.target.closest('.bizStat');if(!btn)return;
-    const k=btn.dataset.k;
-    const open=!panel.classList.contains('closed');
-    if(open&&key===k){SFX.tick();collapse();return;}
-    key=k;
-    grid.querySelectorAll('.bizStat').forEach(b=>b.classList.toggle('on',b===btn));
-    title.textContent='meowbox@shopee:~$ 每月'+MET[k].t+' · 2026/01 — 2026/07';
-    draw(true);
-    if(open){body.style.maxHeight='none';}else{expand();}
-    SFX.open();
-  });
-  tog.addEventListener('click',()=>{
-    SFX.tick();
-    if(panel.classList.contains('closed')){
-      if(!key){grid.querySelector('.bizStat').click();return;}
-      draw(true);expand();
-    }else collapse();
-  });
-
-  let rt=null;
-  addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{
-    if(key){hide();draw(false);}},160);});
-})();
-
-/* ---------------- THE CREW (bzteam roster + daily ops) ---------------- */
-const CREW=[
-  {name:'愛馬仕貓',code:'出事查因 · Hermes Agent',
-   frames:[
-     ['    _+_    ','  .-|_|-.  ',' | (-)(-)| ','  \\  o  /  ','   |###|   ','  /|   |\\  ',' ALL GREEN '],
-     ['    _+_    ','  .-|_|-.  ',' | (o)(o)| ','  \\  o  /  ','   |#..|   ','  /|   |\\  ',' SCANNING_ ']],
-   desc:'差事失敗先由牠查原因，再跟村長討論怎麼修。每天提改進建議，我核可後才開 PR。在 Docker 容器裡隔離執行。'},
-  {name:'村長',code:'派工總機',
-   frames:[
-     ['  .-----.  ','  |[x]  |  ','  |[x]  |  ','  |[ ]<-|  ','  `-----`  ','  (o___o)  ','  NO LOSS  '],
-     ['  .-----.  ','  |[x]  |  ','  |[x]  |  ','  |[x]OK|  ','  `-----`  ','  (^___^)  ','  +1 DONE  ']],
-   desc:'村莊的總機。接到差事就分給適合的貓；有東西壞了，由牠指派修理。'},
-  {name:'電商貓',code:'商品上架',
-   frames:[
-     ['   _____   ','  | o o |  ','  |  _  |  ','  |_____|  ',' /|SHOP |\\ ','  |_____|  ','  d     b  '],
-     ['   _____   ','  | - - |  ','  |  o  |  ','  |_____|  ',' \\|SALE!|/ ','  |_____|  ','   d   b   ']],
-   desc:'管商品本身：蝦皮、官網、iOPEN 的上架、原價、庫存和主商品表。'},
-  {name:'記帳貓',code:'帳本收支',
-   frames:[
-     ['  _______  ',' | $ | # | ',' |---+---| ',' | # | $ | ',' |___|___| ','  (o) (o)  ','  BALANCE  '],
-     ['  _______  ',' | # | $ | ',' |---+---| ',' | $ | # | ',' |___|___| ','  (-) (-)  ','  COUNTING ']],
-   desc:'管帳本收支。要記一筆或看花了多少，用 LINE 說一聲就好。'},
-  {name:'打卡貓',code:'上下班打卡',
-   frames:[
-     ['   .---.   ','  /12   \\  ',' |9  +  3| ','  \\  6  /  ','   `---`   ','  _/```\\_  ',' TICK TOCK '],
-     ['   .---.   ','  /12   \\  ',' |9  +--3| ','  \\  6  /  ','   `---`   ','  _/```\\_  ',' TOCK TICK ']],
-   desc:'上下班打卡歸牠，走到牠面前會浮出打卡日曆。'},
-  {name:'股神貓',code:'盤勢顧問',
-   frames:[
-     ['    _!_    ','  .-"""-.  ',' / (o) (o)\\','|    ^    |',' \\  ~~~  / ','  `-...-`  ',' [  TXF  ] '],
-     ['    _!_    ','  .-"""-.  ',' / (-) (-)\\','|    ^    |',' \\  ___  / ','  `-...-`  ',' [  TXF  ] ']],
-   desc:'台指期的盤勢顧問。只畫邊界不預測，進出永遠由我決定。'}
-];
-(function buildCrew(){
-  const grid=$('#crewGrid');
-  for(const m of CREW){
-    const el=document.createElement('article');
-    el.className='member';
-    el.innerHTML='<pre></pre><h3>'+m.name+'</h3>'
-      +'<div class="code">'+m.code+'</div><p>'+m.desc+'</p>';
-    el.querySelector('pre').textContent=m.frames[0].join('\n');
-    grid.appendChild(el);
-  }
-  /* idle animation: long rest on frame 0, quick flash of frame 1 */
-  if(!RM){
-    grid.querySelectorAll('.member pre').forEach((pre,i)=>{
-      const F=CREW[i].frames;
-      let fi=0;
-      (function loop(){
-        setTimeout(()=>{
-          if(document.hidden){loop();return;}   /* 背景分頁不必動嘴 */
-          fi=(fi+1)%F.length;
-          pre.textContent=F[fi].join('\n');
-          loop();
-        },fi===0?R(1600,4200):R(220,420));
-      })();
-    });
-  }
-  const OPS=[
-    ['08:00','早報','昨天的差事結果與今天的待辦 · 推 LINE'],
-    ['每 15 分','愛馬仕貓','掃失敗的差事 · 先查原因，再交村長派修'],
-    ['14:00','電商日報','訂單、包貨與缺貨提醒 · 工作天'],
-    ['21:00','愛馬仕貓','複盤今天的差事 · 提改進建議']
-  ];
-  $('#opsBody').innerHTML=OPS.map(r=>
-    '<div class="opsRow"><span class="t">'+r[0]+'</span>'
-    +'<span class="w">'+r[1]+'</span><span class="d">'+r[2]+'</span></div>').join('');
-})();
-
-/* ---------- 村莊動態：只拿得到「哪隻貓做了什麼動作」，沒有內容 ---------- */
-(function villageFeed(){
-  const box=$('#villageActs');
-  if(!box) return;
-  const ago=(iso)=>{
-    const s=(Date.now()-new Date(iso).getTime())/1000;
-    if(!(s>=0)) return '';
-    if(s<3600) return Math.max(1,Math.floor(s/60))+' 分鐘前';
-    if(s<86400) return Math.floor(s/3600)+' 小時前';
-    return Math.floor(s/86400)+' 天前';
-  };
-  const esc=(t)=>String(t==null?'':t).replace(/[&<>"']/g,
-    (c)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  function load(){
-    fetch(new URL('/village/activity', $('.villageFrame iframe').src))
-      .then((r)=>{
-        if(!r.ok) throw new Error('HTTP '+r.status);
-        return r.json();
-      })
-      .then((b)=>{
-        const acts=b.acts||[];
-        box.innerHTML=acts.length?acts.map((a)=>
-          '<div class="feedRow"><span class="who">'+esc(a.role)+'</span>'
-          +'<span class="act">'+esc(a.act)+'</span>'
-          +'<span class="at">'+esc(ago(a.ts))+'</span></div>').join('')
-          :'<div class="feedRow act">這幾天沒有新差事。</div>';
-      })
-      .catch(()=>{box.innerHTML='<div class="feedRow act">連不上村莊。</div>'});
-  }
-  load();
-  setInterval(load,60000);   // 一分鐘刷一次就夠，這不是儀表板
-})();
-
-/* ---------------- WINGS (manifesto backdrop) ---------------- */
-$('#wings').textContent=asciiRender(92,24,function(g,w,h){
-  g.save();g.translate(w/2,h*.58);
-  for(const s of[-1,1]){
-    g.save();g.scale(s,1);
-    for(let i=0;i<9;i++){
-      const a=-.1-i*.11,L=w*.44*(1-i*.055),th=1+(8-i)*.5;
-      g.save();g.rotate(a);g.globalAlpha=.95-i*.08;
-      g.beginPath();g.moveTo(w*.03,0);g.lineTo(w*.03+L,-th);g.lineTo(w*.03+L*.94,th*.4);
-      g.closePath();g.fill();g.restore();
-    }
-    g.restore();
-  }
-  g.restore();
-},' .:!*#%');
-
-/* ---------------- TICKER + CLOCK ---------------- */
-$('#tick').textContent=('★ 目標職位：AI 應用工程師 ★ 現貨：資料管線 · LLM 應用 · 機器人 · 貓咪網站 ★ 喵盒子 www.meowbox.tw 創辦人 ★ 數據驅動：蝦皮賣場 2026 前七月營收 257 萬 · 訂單年增 363% ★ SQL 純度 99.9% ★ 貓咪村莊：20 個 AI 角色 · 2,183 個自動測試 ★ 即時出貨 ★ ').repeat(6);
-setInterval(()=>{if(!document.hidden)
-  $('#clock').textContent=new Date().toTimeString().slice(0,8);},1000);
-
-/* ---------------- MATRIX RAIN (bg + fg bleed layer) ---------------- */
-const RAIN_G='BZ01$%#*+=<>/\\|SELECTFROMWHERE';
-(function buildRain(){
-  if(RM)return;
-  const bg=$('#rainBg'),fg=$('#rainFg');
-  const gb=bg.getContext('2d'),gf=fg.getContext('2d');
-  let W,H,cols=[],t=0;
-  function setup(){
-    const d=Math.min(devicePixelRatio||1,1.25);
-    W=innerWidth;H=innerHeight;
-    bg.width=fg.width=W*d;bg.height=fg.height=H*d;
-    gb.setTransform(d,0,0,d,0,0);gf.setTransform(d,0,0,d,0,0);
-    const gap=innerWidth<700?26:17;
-    cols=[];
-    for(let i=0;i<Math.ceil(W/gap);i++)
-      cols.push({x:i*gap+8,sp:R(60,180),off:R(0,H*2),tr:(R(6,16))|0});
-  }
-  function drawCol(g,c,head,trail){
-    const y0=(t*c.sp+c.off)%(H+c.tr*16)-c.tr*16;
-    for(let k=0;k<c.tr;k++){
-      const y=y0+k*16;
-      if(y<-16||y>H+16)continue;
-      const ch=RAIN_G[(Math.abs(Math.sin(c.x*7.7+k*13.1+((t*3)|0)))*RAIN_G.length)|0]||'0';
-      g.fillStyle=k===c.tr-1
-        ?'rgba(220,255,230,'+head+')'
-        :'rgba(56,255,110,'+(trail*(k/c.tr))+')';
-      g.fillText(ch,c.x,y);
-    }
-  }
-  function frame(){
-    t+=.05;
-    gb.clearRect(0,0,W,H);gf.clearRect(0,0,W,H);
-    gb.font=gf.font='700 13px "IBM Plex Mono",monospace';
-    gb.textAlign=gf.textAlign='center';
-    for(let i=0;i<cols.length;i++){
-      drawCol(gb,cols[i],.5,.28);
-      if(i%4===0)drawCol(gf,cols[i],.1,.05);
-    }
-    requestAnimationFrame(frame);
-  }
-  setup();addEventListener('resize',setup);
-  requestAnimationFrame(frame);
-})();
-
-/* ---------------- GRAIN ---------------- */
-(function(){
-  if(RM)return;
-  const gc=$('#grain'),gg=gc.getContext('2d');
-  const id=gg.createImageData(gc.width,gc.height);
-  function frame(){
-    if(document.hidden)return;   /* 分頁在背景就別磨 5.7 萬個亂數，手機會燒電 */
-    const d=id.data;
-    for(let i=0;i<d.length;i+=4){const v=(Math.random()*255)|0;
-      d[i]=d[i+1]=d[i+2]=v;d[i+3]=255;}
-    gg.putImageData(id,0,0);
-  }
-  setInterval(frame,120);
-})();
-
-/* ================= AUDIO — all synthesized, zero files =================
-   Music: dark ambient loop (drone + slow pad chords + sparse blips).
-   SFX: tiny square-sweep ticks. One AudioContext; the SFX chip
-   suspends/resumes it, which silences everything at once. */
-/* 預設靜音：訪客可能在辦公室開這頁，不該被音樂嚇到。想聽的自己按右上角 */
-let AC=null,sndOn=false,musicOn=false;
-function ac(){
-  if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)();}catch(e){}}
-  return AC;
+function draw(cv,id,t){
+  const [coat,belly,mark]=CATS[id][2],g=cv.getContext('2d'),x=0,y=2;
+  const s=cv.seed||0,b=Math.round(Math.abs(Math.sin(t/8+s))*2)/2,w=Math.round(Math.sin(t/6+s)*3);
+  const f=(c,a)=>{g.fillStyle=c;for(const r of a)g.fillRect(x+r[0],y+r[1]-(r[4]?0:b),r[2],r[3])};
+  g.setTransform(cv.width/32,0,0,cv.width/32,0,0);g.clearRect(0,0,32,34);
+  f('rgba(90,70,50,.25)',[[7,27,18,3,1]]);
+  f(coat,[[23,18,7,3],[28,15+w,3,6],[8,16,16,12]]);
+  f(belly,[[12,20,8,8]]);
+  f(coat,[[7,5,18,12],[8,1,5,5],[19,1,5,5],[9,-1,3,3],[20,-1,3,3]]);
+  f('#e8a3a3',[[10,1,2,3],[21,1,2,3]]);
+  if(mark)f(mark,[[10,5,2,4],[15,4,2,5],[20,5,2,4],[9,17,2,5],[21,17,2,5]]);
+  f(belly,[[12,11,8,5]]);f('#2b1f14',[[11,9,2,3],[19,9,2,3]]);f('#d97a8a',[[15,11,2,2]]);
+  f('rgba(70,55,40,.75)',[[4,12,6,1],[22,12,6,1]]);
+  if(id==='chief'){f('#9b785c',[[10,16,12,2]]);f('#e8c24a',[[14,18,4,4]])}
 }
-function env(gn,t0,a,d,v){
-  gn.gain.setValueAtTime(0,t0);
-  gn.gain.linearRampToValueAtTime(v,t0+a);
-  gn.gain.exponentialRampToValueAtTime(.0001,t0+a+d);
+const $=s=>document.getElementById(s);
+const box=$('cats'),say=$('say');
+function pick(id){
+  for(const b of box.children)b.setAttribute('aria-pressed',b.dataset.id===id);
+  say.replaceChildren(Object.assign(document.createElement('b'),{textContent:CATS[id][0]}),CATS[id][1]);
 }
-function tone(f0,f1,dur,type,v,when){
-  const c=ac();if(!c||!sndOn)return;
-  const T=c.currentTime+(when||0);
-  const o=c.createOscillator();o.type=type;
-  o.frequency.setValueAtTime(f0,T);
-  o.frequency.exponentialRampToValueAtTime(Math.max(1,f1),T+dur);
-  const gn=c.createGain();env(gn,T,.006,dur,v);
-  o.connect(gn);gn.connect(c.destination);
-  o.start(T);o.stop(T+dur+.05);
+for(const id in CATS){
+  if(id==='vet')continue;                       // 獸醫不接派工，不算在 20 隻裡
+  const b=document.createElement('button');b.type='button';b.dataset.id=id;
+  b.innerHTML='<canvas class="cat" data-cat="'+id+'"></canvas><span>'+CATS[id][0]+'</span>';
+  b.onclick=()=>pick(id);box.append(b);
 }
-const SFX={
-  tick(){tone(820,380,.05,'square',.05);},
-  open(){tone(560,940,.09,'square',.06);tone(1200,300,.12,'sawtooth',.02,.05);}
-};
-
-/* ---- music: dark phonk step sequencer (92 BPM, 16 steps/bar) ---- */
-let MG=null;
-function buildMusic(){
-  const c=ac();if(!c||MG)return;
-  const master=c.createGain();master.gain.value=.17;
-  const comp=c.createDynamicsCompressor();
-  comp.threshold.value=-18;comp.ratio.value=4;
-  master.connect(comp);comp.connect(c.destination);
-  /* dotted-8th delay bus for plucks/pads */
-  const delay=c.createDelay(1);delay.delayTime.value=.489; /* .375 beat @92bpm */
-  const fb=c.createGain();fb.gain.value=.32;
-  const wet=c.createGain();wet.gain.value=.22;
-  delay.connect(fb);fb.connect(delay);delay.connect(wet);wet.connect(master);
-  /* shared noise buffer (hats / snare / crackle) */
-  const nb=c.createBuffer(1,c.sampleRate,c.sampleRate);
-  const nd=nb.getChannelData(0);
-  for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
-  /* vinyl crackle floor for the lo-fi dirt */
-  const cr=c.createBufferSource();cr.buffer=nb;cr.loop=true;cr.playbackRate.value=.35;
-  const crF=c.createBiquadFilter();crF.type='bandpass';crF.frequency.value=3200;crF.Q.value=.4;
-  const crG=c.createGain();crG.gain.value=.012;
-  cr.connect(crF);crF.connect(crG);crG.connect(master);cr.start();
-  MG={c,master,delay,nb};
-}
-function noiseHit(T,filt,f,q,a,d,v){
-  const c=MG.c;
-  const s=c.createBufferSource();s.buffer=MG.nb;
-  s.playbackRate.value=R(.9,1.1);
-  const fl=c.createBiquadFilter();fl.type=filt;fl.frequency.value=f;fl.Q.value=q;
-  const gn=c.createGain();env(gn,T,a,d,v);
-  s.connect(fl);fl.connect(gn);gn.connect(MG.master);
-  s.start(T);s.stop(T+a+d+.05);
-}
-const V={
-  kick(T){const c=MG.c;
-    const o=c.createOscillator();o.type='sine';
-    o.frequency.setValueAtTime(150,T);
-    o.frequency.exponentialRampToValueAtTime(42,T+.11);
-    const gn=c.createGain();env(gn,T,.004,.3,.85);
-    o.connect(gn);gn.connect(MG.master);o.start(T);o.stop(T+.4);
-    noiseHit(T,'highpass',3500,.5,.001,.02,.12); /* beater click */
-  },
-  snare(T){
-    noiseHit(T,'bandpass',1800,.9,.002,.16,.3);
-    const c=MG.c;
-    const o=c.createOscillator();o.type='triangle';o.frequency.value=185;
-    const gn=c.createGain();env(gn,T,.002,.09,.2);
-    o.connect(gn);gn.connect(MG.master);o.start(T);o.stop(T+.15);
-  },
-  hat(T,open){noiseHit(T,'highpass',7800,1,.001,open?.22:.035,open?.09:.11);},
-  bass(T,f,dur){const c=MG.c;
-    const o=c.createOscillator();o.type='sine';o.frequency.value=f;
-    const o2=c.createOscillator();o2.type='square';o2.frequency.value=f;
-    const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=420;
-    const g2=c.createGain();g2.gain.value=.25;
-    const gn=c.createGain();
-    gn.gain.setValueAtTime(0,T);
-    gn.gain.linearRampToValueAtTime(.5,T+.012);
-    gn.gain.setValueAtTime(.5,T+dur*.6);
-    gn.gain.exponentialRampToValueAtTime(.0001,T+dur);
-    o.connect(gn);o2.connect(g2);g2.connect(lp);lp.connect(gn);gn.connect(MG.master);
-    o.start(T);o.stop(T+dur+.05);o2.start(T);o2.stop(T+dur+.05);
-  },
-  pad(T,freqs){const c=MG.c;
-    for(const f of freqs){
-      const o=c.createOscillator();o.type='sawtooth';
-      o.frequency.value=f;o.detune.value=R(-7,7);
-      const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=750;
-      const gn=c.createGain();
-      gn.gain.setValueAtTime(0,T);
-      gn.gain.linearRampToValueAtTime(.045,T+1.6);
-      gn.gain.setValueAtTime(.045,T+3.4);
-      gn.gain.linearRampToValueAtTime(0,T+5.2);
-      o.connect(lp);lp.connect(gn);gn.connect(MG.master);gn.connect(MG.delay);
-      o.start(T);o.stop(T+5.4);
-    }
-  },
-  pluck(T,f){const c=MG.c;
-    const o=c.createOscillator();o.type='square';o.frequency.value=f;
-    const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1600;
-    const gn=c.createGain();env(gn,T,.004,.16,.075);
-    o.connect(lp);lp.connect(gn);gn.connect(MG.delay);gn.connect(MG.master);
-    o.start(T);o.stop(T+.25);
-  }
-};
-/* patterns — A harmonic-minor phonk riff, roots per bar: Am Am G C */
-const BPM=92,SPB=60/BPM/4; /* seconds per 16th */
-const P_KICK=[1,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0];
-const P_SNR =[0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,1];
-const P_HAT =[1,0,1,0,1,0,1,1,1,0,1,0,1,0,1,1];
-const ROOTS=[55,55,49,65.41];
-const CHORDS=[[110,130.81,164.81],[110,130.81,164.81],[98,123.47,146.83],[130.81,164.81,196]];
-const ARP=[220,261.63,329.63,415.3]; /* A C E G# — harmonic minor bite */
-let seqStep=0,seqBar=0,nextT=0,seqOn=false;
-function playStep(s,T){
-  const root=ROOTS[seqBar%4];
-  if(P_KICK[s]){V.kick(T);V.bass(T,root,SPB*3);}
-  if(s===14)V.bass(T,root*1.5,SPB*1.8); /* passing fifth */
-  if(P_SNR[s]&&(s!==15||seqBar%2===1))V.snare(T);
-  if(P_HAT[s])V.hat(T+(s%2?SPB*.06:0),s%8===7); /* swung, open on the 7s */
-  if(s===0&&seqBar%2===0)V.pad(T,CHORDS[seqBar%4]);
-  if(seqBar%4===3&&s>=8&&s%2===0)V.pluck(T,ARP[(s-8)/2]);
-}
-function schedule(){
-  const c=MG.c;
-  while(nextT<c.currentTime+.12){
-    playStep(seqStep,nextT);
-    seqStep=(seqStep+1)%16;
-    if(seqStep===0)seqBar++;
-    nextT+=SPB;
-  }
-}
-function musicPlay(){
-  if(!sndOn)return;
-  const c=ac();if(!c)return;
-  buildMusic();
-  if(c.state==='suspended')c.resume().catch(()=>{});
-  if(!seqOn){
-    seqOn=true;musicOn=true;
-    nextT=c.currentTime+.1;
-    setInterval(schedule,40);
-  }
+pick('aide');
+const cvs=[...document.querySelectorAll('canvas.cat')];
+cvs.forEach((c,i)=>{c.width=c.height=128;c.seed=i*1.7;c.setAttribute('aria-hidden','true');draw(c,c.dataset.cat,0)});
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const seen=new Set(),io=new IntersectionObserver(es=>es.forEach(e=>seen[e.isIntersecting?'add':'delete'](e.target)));
+  cvs.forEach(c=>io.observe(c));let t=0;
+  setInterval(()=>{if(document.hidden)return;t++;seen.forEach(c=>draw(c,c.dataset.cat,t))},90);
 }
 
-/* ---- SFX chip: one switch silences the whole context ---- */
-$('#sfxChip').addEventListener('click',function(){
-  sndOn=!sndOn;
-  this.textContent=sndOn?'♪ 音效:開':'♪ 音效:關';
-  this.classList.toggle('on',sndOn);
-  const c=ac();if(!c&&!sndOn)return;
-  if(sndOn){
-    ac()&&ac().resume().catch(()=>{});
-    SFX.tick();
-    musicPlay();   /* 這一下點擊就是瀏覽器要的使用者手勢，可以合法起音 */
-  }else if(c)c.suspend().catch(()=>{});
-});
+/* 蝦皮後台銷售報表，全部訂單口徑，2026/01–07 */
+const REV=[343027,357897,313591,416878,381657,358724,402237];
+$('cols').innerHTML=REV.map(v=>'<div><span>'+(v/1e4).toFixed(1)+'</span><i style="--v:'+Math.round(v/416878*225)+'"></i></div>').join('');
+$('mon').innerHTML=REV.map((_,i)=>'<span>'+(i+1)+' 月</span>').join('');
 
-/* ---------------- HOVER / CLICK TICKS ---------------- */
-if(matchMedia('(hover:hover)').matches){
-  document.addEventListener('mouseenter',e=>{
-    if(e.target instanceof Element&&e.target.closest('.btn,.card,nav a,.orderRow a'))SFX.tick();
-  },true);
+/* 村莊動態：只有哪隻貓做了什麼動作，沒有內容 */
+const known=new Set(Object.values(CATS).map(c=>c[0]).concat('客服貓'));
+function ago(ts){const m=Math.max(1,Math.floor((Date.now()-new Date(ts))/6e4));return m<60?m+' 分鐘前':m<1440?Math.floor(m/60)+' 小時前':Math.floor(m/1440)+' 天前'}
+async function feed(){
+  try{
+    const r=await fetch('https://www.meowpa.com/village/activity');if(!r.ok)throw 0;
+    const a=((await r.json()).acts||[]).filter(x=>known.has(x.role)).slice(0,8);
+    if(!a.length)throw 0;
+    $('feed').replaceChildren(...a.map(x=>{
+      const li=document.createElement('li'),s=document.createElement('span'),t=document.createElement('time');
+      s.textContent=x.role+x.act;if(/沒辦成/.test(x.act))s.className='bad';
+      t.textContent=ago(x.ts);t.dateTime=x.ts;li.append(s,t);return li}));
+  }catch(e){if(!$('feed').children.length)$('feed').innerHTML='<li>現在連不上村莊。</li>'}
 }
-document.addEventListener('click',e=>{
-  if(e.target instanceof Element&&e.target.closest('.card'))SFX.open();
-});
+feed();setInterval(()=>document.hidden||feed(),60000);
 </script>
 </body>
 </html>
