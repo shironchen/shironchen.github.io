@@ -4,7 +4,7 @@
 
 - `/` — 個人首頁（單檔 vanilla HTML/CSS/JS，零 build）。2026-12-23 改版：村莊的貓當主角，
   配色取自村莊地圖；貓的畫法與毛色照抄 bzteam 村莊的 `drawCatBody`，村莊改配色這裡要跟著改。
-  舊的駭客終端機版在 commit `dc7c8cf`。
+- `/dark/` — 改版前的駭客終端機版（取自 commit `dc7c8cf`）
 - `/resume/` — 正式履歷（繁中／简中／日本語／English），2026-05 典雅紙質改版
 
 設計文件：`docs/superpowers/specs/`
