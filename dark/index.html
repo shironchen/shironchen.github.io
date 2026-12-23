@@ -300,15 +300,14 @@ a.work:hover h3{text-shadow:0 0 12px rgba(56,255,110,.5)}
 @media(max-width:820px){.villageBody{grid-template-columns:minmax(0,1fr)}
   .villageFeed{border-left:0;border-top:1px solid var(--line);max-height:220px}}
 .villageFrame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
-.villageStats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.villageStats{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--line)}
 .villageStats div{padding:14px 10px;text-align:center;border-right:1px solid var(--line)}
 .villageStats div:last-child{border-right:0}
 .villageStats b{display:block;font-size:22px;color:var(--amb);
   text-shadow:0 0 8px rgba(255,182,72,.35)}
 .villageStats span{font-size:12px;letter-spacing:.08em;color:var(--dimmer)}
 @media(max-width:820px){.villageStats{grid-template-columns:repeat(2,1fr)}
-  .villageStats div:nth-child(2){border-right:0}
-  .villageStats div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+  .villageStats div:nth-child(2){border-right:0}}
 .opsRow{display:flex;gap:14px;flex-wrap:wrap}
 .opsRow .t{color:var(--grn);min-width:78px}
 .opsRow .w{color:var(--amb);min-width:110px;letter-spacing:.06em}
@@ -443,8 +442,6 @@ footer{padding:26px 3vw;border-top:1px solid var(--line);display:flex;
     <div class="villageStats">
       <div><b>20</b><span>AI 角色</span></div>
       <div><b>3</b><span>台執行器</span></div>
-      <div><b>34</b><span>個排程有失敗告警</span></div>
-      <div><b>2,183</b><span>自動化測試</span></div>
     </div>
   </section>
 
@@ -1024,7 +1021,7 @@ $('#wings').textContent=asciiRender(92,24,function(g,w,h){
 },' .:!*#%');
 
 /* ---------------- TICKER + CLOCK ---------------- */
-$('#tick').textContent=('★ 目標職位：AI 應用工程師 ★ 現貨：資料管線 · LLM 應用 · 機器人 · 貓咪網站 ★ 喵盒子 www.meowbox.tw 創辦人 ★ 數據驅動：蝦皮賣場 2026 前七月營收 257 萬 · 訂單年增 363% ★ SQL 純度 99.9% ★ 貓咪村莊：20 個 AI 角色 · 2,183 個自動測試 ★ 即時出貨 ★ ').repeat(6);
+$('#tick').textContent=('★ 目標職位：AI 應用工程師 ★ 現貨：資料管線 · LLM 應用 · 機器人 · 貓咪網站 ★ 喵盒子 www.meowbox.tw 創辦人 ★ 數據驅動：蝦皮賣場 2026 前七月營收 257 萬 · 訂單年增 363% ★ SQL 純度 99.9% ★ 貓咪村莊：20 個 AI 角色 ★ 即時出貨 ★ ').repeat(6);
 setInterval(()=>{if(!document.hidden)
   $('#clock').textContent=new Date().toTimeString().slice(0,8);},1000);
 
